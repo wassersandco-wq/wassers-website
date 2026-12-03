@@ -15,7 +15,6 @@
     .gold-text { color: #C5A059; }
     .gold-bg { background-color: #C5A059; }
     .gold-border { border-color: #C5A059; }
-    /* Blends black background of logo JPGs seamlessly into dark navy header/footer */
     .logo-blend { mix-blend-mode: lighten; }
   </style>
 </head>
@@ -26,10 +25,10 @@
     FREE SCHEDULED DELIVERY ACROSS SURAT • CALL OR WHATSAPP: <a href="tel:+918469277377" class="gold-text font-semibold">+91 846-WASSERS (9277377)</a>
   </div>
 
-  <!-- STICKY HEADER NAVIGATION (Supports both .png and .jpg logos automatically) -->
+  <!-- STICKY HEADER NAVIGATION -->
   <header class="sticky top-0 z-40 navy-bg/95 backdrop-blur border-b border-white/10 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Official Wassers & Co. Globe Emblem + 3D Wordmark -->
+      <!-- Official Wassers & Co. Globe Emblem + 3D Wordmark (.png with .jpg fallback) -->
       <a href="#" class="flex items-center space-x-3">
         <img
           src="images/logo-icon.png"
@@ -46,12 +45,12 @@
       </a>
 
       <!-- Clean Desktop Nav -->
-      <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-white">
-        <button onclick="open20LModal('AM20L')" class="hover:text-[#C5A059] transition cursor-pointer">20L Capsules</button>
-        <a href="#featured" class="hover:text-[#C5A059] transition">Shop Bundles</a>
+      <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-white">
+        <button onclick="openCatalogModal('20L')" class="hover:text-[#C5A059] transition cursor-pointer">Water Capsules</button>
+        <a href="#featured" class="hover:text-[#C5A059] transition">All Sizes</a>
+        <a href="#accessories" class="hover:text-[#C5A059] transition">Accessories</a>
         <a href="#business" class="hover:text-[#C5A059] transition">Business & Bulk</a>
         <a href="#custom" class="hover:text-[#C5A059] transition">Custom Branding</a>
-        <a href="#about" class="hover:text-[#C5A059] transition">About</a>
       </nav>
 
       <!-- Action Button -->
@@ -63,7 +62,7 @@
     </div>
   </header>
 
-  <!-- HERO BANNER WITH STUDIO PRODUCT LINEUP IMAGE -->
+  <!-- HERO BANNER -->
   <section class="relative navy-bg text-white overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
       <!-- Left Copy -->
@@ -76,14 +75,14 @@
           <span class="gold-text">Uncompromised Luxury.</span>
         </h1>
         <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
-          Multi-stage purified, mineral-balanced drinking water delivered directly to Surat’s homes, corporate offices, hotels, and signature events.
+          Multi-stage purified, mineral-balanced drinking water across 6 convenient sizes—delivered directly to Surat’s homes, offices, hotels, and signature events.
         </p>
         <div class="flex flex-wrap gap-4 pt-2">
           <a href="https://app.wassersand.co" class="px-8 py-4 rounded-full gold-bg text-[#0A192F] font-bold text-sm tracking-wider uppercase hover:opacity-95 transition shadow-lg">
             Shop Water Now
           </a>
-          <button onclick="open20LModal('AM20L')" class="px-8 py-4 rounded-full border border-white/30 text-white font-bold text-sm tracking-wider uppercase hover:border-[#C5A059] hover:text-[#C5A059] transition cursor-pointer">
-            Explore 20L Range
+          <button onclick="openCatalogModal('20L')" class="px-8 py-4 rounded-full border border-white/30 text-white font-bold text-sm tracking-wider uppercase hover:border-[#C5A059] hover:text-[#C5A059] transition cursor-pointer">
+            Explore All 21 Variants
           </button>
         </div>
       </div>
@@ -95,27 +94,35 @@
             <img
               src="images/hero-lineup.png"
               onerror="this.src='images/hero-lineup.jpg'; this.onerror=null;"
-              alt="Wassers & Co. Complete Bottle Lineup - 20L, 1L, 500ml, 200ml"
+              alt="Wassers & Co. Complete Bottle Lineup"
               class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
             />
           </div>
-          <!-- Glass Price Strip -->
-          <div class="bg-[#0A192F]/90 backdrop-blur-md border-t border-[#C5A059]/30 px-6 py-3.5 grid grid-cols-4 text-center divide-x divide-white/10">
-            <div onclick="open20LModal('AM20L')" class="cursor-pointer hover:bg-white/5 transition rounded">
-              <p class="text-xs font-extrabold text-white">20L (6 Types)</p>
-              <p class="text-[11px] gold-text font-semibold">₹100 / Jar</p>
+          <!-- Glass Price Strip for All 6 Sizes -->
+          <div class="bg-[#0A192F]/95 backdrop-blur-md border-t border-[#C5A059]/30 px-3 py-3 grid grid-cols-6 text-center divide-x divide-white/10">
+            <div onclick="openCatalogModal('20L')" class="cursor-pointer hover:bg-white/5 transition rounded px-1">
+              <p class="text-[11px] font-extrabold text-white">20L</p>
+              <p class="text-[10px] gold-text font-semibold">₹100</p>
             </div>
-            <div>
-              <p class="text-xs font-extrabold text-white">1L</p>
-              <p class="text-[11px] gold-text font-semibold">₹20 / Btl</p>
+            <div onclick="openCatalogModal('10L')" class="cursor-pointer hover:bg-white/5 transition rounded px-1">
+              <p class="text-[11px] font-extrabold text-white">10L</p>
+              <p class="text-[10px] gold-text font-semibold">₹80</p>
             </div>
-            <div>
-              <p class="text-xs font-extrabold text-white">500ml</p>
-              <p class="text-[11px] gold-text font-semibold">₹10 / Btl</p>
+            <div onclick="openCatalogModal('5L')" class="cursor-pointer hover:bg-white/5 transition rounded px-1">
+              <p class="text-[11px] font-extrabold text-white">5L</p>
+              <p class="text-[10px] gold-text font-semibold">₹60</p>
             </div>
-            <div>
-              <p class="text-xs font-extrabold text-white">200ml</p>
-              <p class="text-[11px] gold-text font-semibold">₹5 / Btl</p>
+            <div onclick="openCatalogModal('1L')" class="cursor-pointer hover:bg-white/5 transition rounded px-1">
+              <p class="text-[11px] font-extrabold text-white">1L</p>
+              <p class="text-[10px] gold-text font-semibold">₹20</p>
+            </div>
+            <div onclick="openCatalogModal('500ML')" class="cursor-pointer hover:bg-white/5 transition rounded px-1">
+              <p class="text-[11px] font-extrabold text-white">500ml</p>
+              <p class="text-[10px] gold-text font-semibold">₹10</p>
+            </div>
+            <div onclick="openCatalogModal('200ML')" class="cursor-pointer hover:bg-white/5 transition rounded px-1">
+              <p class="text-[11px] font-extrabold text-white">200ml</p>
+              <p class="text-[10px] gold-text font-semibold">₹5</p>
             </div>
           </div>
         </div>
@@ -123,183 +130,338 @@
     </div>
   </section>
 
-  <!-- MASAFI-STYLE CATEGORY STRIP -->
+  <!-- MASAFI-STYLE CATEGORY STRIP (ALL 6 SIZES + WHITE-LABEL) -->
   <section id="categories" class="py-12 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <!-- 20L Capsules Head Tab -> Opens All 6 Options -->
-        <button onclick="open20LModal('AM20L')" class="group bg-white p-5 rounded-2xl border-2 border-[#C5A059] hover:bg-[#0A192F] text-center transition shadow-sm cursor-pointer">
-          <p class="font-extrabold text-base sm:text-lg text-[#0A192F] group-hover:text-[#C5A059] transition">20L Capsules</p>
-          <span class="inline-block mt-1.5 text-[11px] font-bold tracking-wider uppercase text-[#C5A059] group-hover:text-white">Learn More (6 Options) →</span>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+        <button onclick="openCatalogModal('20L')" class="group bg-white p-4 rounded-2xl border-2 border-[#C5A059] hover:bg-[#0A192F] text-center transition shadow-sm cursor-pointer">
+          <p class="font-extrabold text-base text-[#0A192F] group-hover:text-[#C5A059] transition">20L Capsules</p>
+          <span class="inline-block mt-1 text-[10px] font-bold tracking-wider uppercase text-[#C5A059] group-hover:text-white">6 Options →</span>
         </button>
 
-        <a href="#featured" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-[#C5A059] text-center transition shadow-sm">
-          <p class="font-extrabold text-base sm:text-lg text-[#0A192F] group-hover:text-[#C5A059] transition">1L Executive</p>
-          <span class="inline-block mt-1.5 text-[11px] font-bold tracking-wider uppercase text-slate-500 group-hover:text-[#0A192F]">Learn More →</span>
-        </a>
+        <button onclick="openCatalogModal('10L')" class="group bg-white p-4 rounded-2xl border border-slate-200 hover:border-[#C5A059] hover:bg-[#0A192F] text-center transition shadow-sm cursor-pointer">
+          <p class="font-extrabold text-base text-[#0A192F] group-hover:text-[#C5A059] transition">10L Capsules</p>
+          <span class="inline-block mt-1 text-[10px] font-bold tracking-wider uppercase text-slate-500 group-hover:text-white">4 Options →</span>
+        </button>
 
-        <a href="#featured" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-[#C5A059] text-center transition shadow-sm">
-          <p class="font-extrabold text-base sm:text-lg text-[#0A192F] group-hover:text-[#C5A059] transition">500ml Active</p>
-          <span class="inline-block mt-1.5 text-[11px] font-bold tracking-wider uppercase text-slate-500 group-hover:text-[#0A192F]">Learn More →</span>
-        </a>
+        <button onclick="openCatalogModal('5L')" class="group bg-white p-4 rounded-2xl border border-slate-200 hover:border-[#C5A059] hover:bg-[#0A192F] text-center transition shadow-sm cursor-pointer">
+          <p class="font-extrabold text-base text-[#0A192F] group-hover:text-[#C5A059] transition">5L Capsules</p>
+          <span class="inline-block mt-1 text-[10px] font-bold tracking-wider uppercase text-slate-500 group-hover:text-white">3 Options →</span>
+        </button>
 
-        <a href="#featured" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-[#C5A059] text-center transition shadow-sm">
-          <p class="font-extrabold text-base sm:text-lg text-[#0A192F] group-hover:text-[#C5A059] transition">200ml Mini</p>
-          <span class="inline-block mt-1.5 text-[11px] font-bold tracking-wider uppercase text-slate-500 group-hover:text-[#0A192F]">Learn More →</span>
-        </a>
+        <button onclick="openCatalogModal('1L')" class="group bg-white p-4 rounded-2xl border border-slate-200 hover:border-[#C5A059] hover:bg-[#0A192F] text-center transition shadow-sm cursor-pointer">
+          <p class="font-extrabold text-base text-[#0A192F] group-hover:text-[#C5A059] transition">1L Personal</p>
+          <span class="inline-block mt-1 text-[10px] font-bold tracking-wider uppercase text-slate-500 group-hover:text-white">3 Options →</span>
+        </button>
 
-        <a href="#custom" class="col-span-2 md:col-span-1 group navy-bg p-5 rounded-2xl border gold-border text-center transition shadow-sm">
-          <p class="font-extrabold text-base sm:text-lg gold-text">White-Label</p>
-          <span class="inline-block mt-1.5 text-[11px] font-bold tracking-wider uppercase text-white">Custom Brands →</span>
+        <button onclick="openCatalogModal('500ML')" class="group bg-white p-4 rounded-2xl border border-slate-200 hover:border-[#C5A059] hover:bg-[#0A192F] text-center transition shadow-sm cursor-pointer">
+          <p class="font-extrabold text-base text-[#0A192F] group-hover:text-[#C5A059] transition">500ml Active</p>
+          <span class="inline-block mt-1 text-[10px] font-bold tracking-wider uppercase text-slate-500 group-hover:text-white">2 Options →</span>
+        </button>
+
+        <button onclick="openCatalogModal('200ML')" class="group bg-white p-4 rounded-2xl border border-slate-200 hover:border-[#C5A059] hover:bg-[#0A192F] text-center transition shadow-sm cursor-pointer">
+          <p class="font-extrabold text-base text-[#0A192F] group-hover:text-[#C5A059] transition">200ml Mini</p>
+          <span class="inline-block mt-1 text-[10px] font-bold tracking-wider uppercase text-slate-500 group-hover:text-white">3 Options →</span>
+        </button>
+
+        <a href="#custom" class="col-span-2 sm:col-span-2 lg:col-span-1 group navy-bg p-4 rounded-2xl border gold-border text-center transition shadow-sm flex flex-col justify-center">
+          <p class="font-extrabold text-base gold-text">White-Label</p>
+          <span class="inline-block mt-1 text-[10px] font-bold tracking-wider uppercase text-white">Custom Brands →</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- FEATURED PRODUCTS WITH STUDIO IMAGES & ZOOM HOVER EFFECTS -->
+  <!-- FEATURED HYDRATION (ALL 6 SIZES WITH INTERACTIVE LEARN MORE TABS) -->
   <section id="featured" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
       <div>
         <span class="text-xs font-bold uppercase tracking-[0.2em] gold-text">Direct Doorstep Delivery</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0A192F] mt-1">Featured Hydration</h2>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0A192F] mt-1">Complete Hydration Range</h2>
       </div>
       <!-- Plan Toggle -->
       <div class="inline-flex rounded-full bg-slate-100 p-1 border border-slate-200 self-start">
         <button id="btn-onetime" onclick="setPlan('onetime')" class="px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider navy-bg text-white transition cursor-pointer">
-          One-Time Order
+          Unit Price
         </button>
         <button id="btn-subscribe" onclick="setPlan('subscribe')" class="px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider text-slate-600 transition cursor-pointer">
-          Monthly Plan
+          Bulk / Case View
         </button>
       </div>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
-      <!-- SKU 1: 20L Capsule (Opens 6-Model Selector) -->
-      <div class="group rounded-3xl border border-slate-200 bg-white p-5 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-2xl transition-all duration-300">
+      <!-- 20L CARD -->
+      <div class="group rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-2xl transition-all duration-300">
         <div>
           <div class="flex items-center justify-between mb-3">
             <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-[#0A192F]">6 Editions</span>
-            <span class="text-xs font-bold text-[#C5A059]">20 Liters</span>
+            <span class="text-xs font-bold text-[#C5A059]">20 Litres</span>
           </div>
-          <div onclick="open20LModal('AM20L')" class="cursor-pointer relative aspect-square w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
-            <img
-              src="images/sku-20l.png"
-              onerror="this.src='images/sku-20l.jpg'; this.onerror=null;"
-              alt="Wassers 20L Commercial & Home Capsule"
-              class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110"
-            />
+          <div onclick="openCatalogModal('20L')" class="cursor-pointer relative aspect-[4/3] w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
+            <img src="images/sku-20l.png" onerror="this.src='images/sku-20l.jpg'; this.onerror=null;" alt="20L Water Capsules" class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110" />
           </div>
-          <h3 class="font-bold text-lg text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">20L Water Capsules</h3>
-          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Choose from AquaMax, CrystalClear, MegaQuench, OriginalMagic, PureFlow & PureHydrate.</p>
+          <h3 class="font-bold text-xl text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">20L Water Capsules</h3>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">AquaMax, CrystalClear, MegaQuench, OriginalMagic, PureFlow & PureHydrate.</p>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100">
-          <p class="text-2xl font-extrabold text-[#0A192F] price-tag" data-onetime="₹100 / Jar" data-subscribe="₹100 / Jar (Scheduled)">₹100 / Jar</p>
-          <button onclick="open20LModal('AM20L')" class="mt-4 block w-full text-center py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition-colors cursor-pointer">
-            Select 20L Model
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-2xl font-extrabold text-[#0A192F] price-tag" data-onetime="₹100 / Jar" data-subscribe="₹100 / Jar (Scheduled)">₹100 / Jar</p>
+            <p class="text-[11px] text-emerald-700 font-semibold">Free Delivery Available</p>
+          </div>
+          <button onclick="openCatalogModal('20L')" class="px-5 py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition-colors cursor-pointer">
+            Learn More
           </button>
         </div>
       </div>
 
-      <!-- SKU 2: 1L Executive Bottle -->
-      <div class="group rounded-3xl border border-slate-200 bg-white p-5 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-2xl transition-all duration-300">
+      <!-- 10L CARD -->
+      <div class="group rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-2xl transition-all duration-300">
         <div>
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-[#0A192F]">Executive</span>
-            <span class="text-xs font-bold text-[#C5A059]">1 Liter</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-[#0A192F]">4 Editions</span>
+            <span class="text-xs font-bold text-[#C5A059]">10 Litres</span>
           </div>
-          <div class="relative aspect-square w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
-            <img
-              src="images/sku-1l.png"
-              onerror="this.src='images/sku-1l.jpg'; this.onerror=null;"
-              alt="Wassers 1L Executive Bottle"
-              class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110"
-            />
+          <div onclick="openCatalogModal('10L')" class="cursor-pointer relative aspect-[4/3] w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
+            <img src="images/sku-10l.png" onerror="this.src='images/sku-20l.png'; this.onerror=null;" alt="10L Water Capsules" class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110" />
           </div>
-          <h3 class="font-bold text-lg text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">1L Executive Series Bottle</h3>
-          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Sleek table presentation for corporate boardrooms, luxury hotels & fine dining.</p>
+          <h3 class="font-bold text-xl text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">10L Compact Capsules</h3>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">BigQuench, ClearSpring, PureWave & VitalFlow — compact for small families & desks.</p>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100">
-          <p class="text-2xl font-extrabold text-[#0A192F] price-tag" data-onetime="₹20 / Bottle" data-subscribe="₹240 / Case (12 Btl)">₹20 / Bottle</p>
-          <a href="https://app.wassersand.co" class="mt-4 block w-full text-center py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition-colors">
-            Order Now
-          </a>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-2xl font-extrabold text-[#0A192F] price-tag" data-onetime="₹80 / Jar" data-subscribe="₹80 / Jar (Scheduled)">₹80 / Jar</p>
+            <p class="text-[11px] text-emerald-700 font-semibold">Free Delivery Available</p>
+          </div>
+          <button onclick="openCatalogModal('10L')" class="px-5 py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition-colors cursor-pointer">
+            Learn More
+          </button>
         </div>
       </div>
 
-      <!-- SKU 3: 500ml Event & Travel Bottle -->
-      <div class="group rounded-3xl border border-slate-200 bg-white p-5 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-2xl transition-all duration-300">
+      <!-- 5L CARD -->
+      <div class="group rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-2xl transition-all duration-300">
         <div>
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-[#0A192F]">Events</span>
-            <span class="text-xs font-bold text-[#C5A059]">500 ml</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-[#0A192F]">3 Editions</span>
+            <span class="text-xs font-bold text-[#C5A059]">5 Litres</span>
           </div>
-          <div class="relative aspect-square w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
-            <img
-              src="images/sku-500ml.png"
-              onerror="this.src='images/sku-500ml.jpg'; this.onerror=null;"
-              alt="Wassers 500ml Event & Travel Bottle"
-              class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110"
-            />
+          <div onclick="openCatalogModal('5L')" class="cursor-pointer relative aspect-[4/3] w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
+            <img src="images/sku-5l.png" onerror="this.src='images/sku-1l.png'; this.onerror=null;" alt="5L Water Capsules" class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110" />
           </div>
-          <h3 class="font-bold text-lg text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">500ml Event & Travel Bottle</h3>
-          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Convenient single-serve hydration for conferences, clinics & on-the-go use.</p>
+          <h3 class="font-bold text-xl text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">5L Handy Capsules</h3>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">AquaFlow, HandyHydrate & MegaHydrate — portable convenience for home & travel.</p>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100">
-          <p class="text-2xl font-extrabold text-[#0A192F] price-tag" data-onetime="₹10 / Bottle" data-subscribe="₹240 / Case (24 Btl)">₹10 / Bottle</p>
-          <a href="https://app.wassersand.co" class="mt-4 block w-full text-center py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition-colors">
-            Order Now
-          </a>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-2xl font-extrabold text-[#0A192F] price-tag" data-onetime="₹60 / Jar" data-subscribe="₹60 / Jar (Scheduled)">₹60 / Jar</p>
+            <p class="text-[11px] text-emerald-700 font-semibold">Free Delivery Available</p>
+          </div>
+          <button onclick="openCatalogModal('5L')" class="px-5 py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition-colors cursor-pointer">
+            Learn More
+          </button>
         </div>
       </div>
 
-      <!-- SKU 4: 200ml Hospitality Mini -->
-      <div class="group rounded-3xl border border-slate-200 bg-white p-5 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-2xl transition-all duration-300">
+      <!-- 1L CARD -->
+      <div class="group rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-2xl transition-all duration-300">
         <div>
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-[#0A192F]">Hospitality</span>
-            <span class="text-xs font-bold text-[#C5A059]">200 ml</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-[#0A192F]">3 Editions</span>
+            <span class="text-xs font-bold text-[#C5A059]">1 Litre</span>
           </div>
-          <div class="relative aspect-square w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
-            <img
-              src="images/sku-200ml.png"
-              onerror="this.src='images/sku-200ml.jpg'; this.onerror=null;"
-              alt="Wassers 200ml Hospitality Mini Bottle"
-              class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110"
-            />
+          <div onclick="openCatalogModal('1L')" class="cursor-pointer relative aspect-[4/3] w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
+            <img src="images/sku-1l.png" onerror="this.src='images/sku-1l.jpg'; this.onerror=null;" alt="1L Water Capsules" class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110" />
           </div>
-          <h3 class="font-bold text-lg text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">200ml Hospitality Mini</h3>
-          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Zero-waste compact serving for weddings, banquets & guest receptions.</p>
+          <h3 class="font-bold text-xl text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">1L Executive Series</h3>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">EasyFlow, FreshSip & PureQuench — crafted for boardrooms, hotels & daily hydration.</p>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100">
-          <p class="text-2xl font-extrabold text-[#0A192F] price-tag" data-onetime="₹5 / Bottle" data-subscribe="₹180 / Case (36 Btl)">₹5 / Bottle</p>
-          <a href="https://app.wassersand.co" class="mt-4 block w-full text-center py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition-colors">
-            Order Now
-          </a>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-2xl font-extrabold text-[#0A192F] price-tag" data-onetime="₹20 / Btl" data-subscribe="₹240 / Case (12 Btl)">₹20 / Btl</p>
+            <p class="text-[11px] text-emerald-700 font-semibold">Free Delivery Available</p>
+          </div>
+          <button onclick="openCatalogModal('1L')" class="px-5 py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition-colors cursor-pointer">
+            Learn More
+          </button>
+        </div>
+      </div>
+
+      <!-- 500ML CARD -->
+      <div class="group rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-2xl transition-all duration-300">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-[#0A192F]">2 Editions</span>
+            <span class="text-xs font-bold text-[#C5A059]">500 ML</span>
+          </div>
+          <div onclick="openCatalogModal('500ML')" class="cursor-pointer relative aspect-[4/3] w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
+            <img src="images/sku-500ml.png" onerror="this.src='images/sku-500ml.jpg'; this.onerror=null;" alt="500ml Water Capsules" class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110" />
+          </div>
+          <h3 class="font-bold text-xl text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">500ml Active Series</h3>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">QuickQuench & ThirstBuster — ultra-portable hydration for events, clinics & travel.</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-2xl font-extrabold text-[#0A192F] price-tag" data-onetime="₹10 / Btl" data-subscribe="₹240 / Case (24 Btl)">₹10 / Btl</p>
+            <p class="text-[11px] text-emerald-700 font-semibold">Free Delivery Available</p>
+          </div>
+          <button onclick="openCatalogModal('500ML')" class="px-5 py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition-colors cursor-pointer">
+            Learn More
+          </button>
+        </div>
+      </div>
+
+      <!-- 200ML CARD -->
+      <div class="group rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-2xl transition-all duration-300">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-[#0A192F]">3 Editions</span>
+            <span class="text-xs font-bold text-[#C5A059]">200 ML</span>
+          </div>
+          <div onclick="openCatalogModal('200ML')" class="cursor-pointer relative aspect-[4/3] w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
+            <img src="images/sku-200ml.png" onerror="this.src='images/sku-200ml.jpg'; this.onerror=null;" alt="200ml Water Capsules" class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110" />
+          </div>
+          <h3 class="font-bold text-xl text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">200ml Hospitality Mini</h3>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">MiniSip, PureSip & TinyQuench — zero-waste single servings for weddings & banquets.</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-2xl font-extrabold text-[#0A192F] price-tag" data-onetime="₹5 / Btl" data-subscribe="₹180 / Case (36 Btl)">₹5 / Btl</p>
+            <p class="text-[11px] text-emerald-700 font-semibold">Free Delivery Available</p>
+          </div>
+          <button onclick="openCatalogModal('200ML')" class="px-5 py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition-colors cursor-pointer">
+            Learn More
+          </button>
         </div>
       </div>
 
     </div>
   </section>
 
+  <!-- ACCESSORIES SHOWCASE: CAPSULE CLEANING BRUSH (MODEL: CCB) -->
+  <section id="accessories" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] gold-text">Hygiene & Care Accessories</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0A192F] mt-1">Capsule Cleaning Brush</h2>
+          <p class="text-sm font-semibold text-slate-600 mt-1">Clean Smarter, Not Harder • WSIN / Model: <span class="text-[#0A192F] font-bold">CCB</span></p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://app.wassersand.co" class="px-6 py-3 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#132a4e] transition">
+            Order on App
+          </a>
+          <a href="https://wa.me/918469277377?text=Hello%20Wassers%20%26%20Co.%2C%20I%20would%20like%20to%20order%20the%20Capsule%20Cleaning%20Brush%20(Model%3A%20CCB)." target="_blank" class="px-6 py-3 rounded-full bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:opacity-95 transition">
+            WhatsApp Enquiry
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden grid lg:grid-cols-12">
+        <!-- Left Image & Specs Summary -->
+        <div class="lg:col-span-4 bg-slate-100/70 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200">
+          <div class="aspect-square rounded-2xl bg-white border border-slate-200 p-6 flex items-center justify-center overflow-hidden">
+            <img
+              src="images/sku-brush.png"
+              onerror="this.src='images/sku-brush.jpg'; this.onerror=null;"
+              alt="Wassers Capsule Cleaning Brush - Model CCB"
+              class="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="mt-6 space-y-2 text-xs text-slate-700 bg-white p-4 rounded-2xl border border-slate-200">
+            <p class="font-extrabold text-[#0A192F] uppercase tracking-wider text-[11px] mb-2">📦 Product Specifications</p>
+            <p><span class="font-semibold text-[#0A192F]">Model / WSIN:</span> CCB</p>
+            <p><span class="font-semibold text-[#0A192F]">Material:</span> Nylon Head + Stainless Steel Handle</p>
+            <p><span class="font-semibold text-[#0A192F]">Length:</span> Approx. 30–40 cm (Long Flexible)</p>
+            <p><span class="font-semibold text-[#0A192F]">Weight:</span> ~200 g (Approx.)</p>
+            <p><span class="font-semibold text-[#0A192F]">Colour:</span> Multicolour</p>
+            <p><span class="font-semibold text-[#0A192F]">Made By:</span> WASSERS & CO., India</p>
+            <p class="text-emerald-700 font-semibold pt-2 border-t border-slate-100">🆓 Free Delivery • 30-Day Satisfaction Guarantee</p>
+          </div>
+        </div>
+
+        <!-- Right Complete Details -->
+        <div class="lg:col-span-8 p-6 sm:p-8 space-y-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#C5A059]/15 text-[#0A192F] font-bold text-xs">WATER CAPSULE CLEANING LONG HANDLE</span>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Keep your cans, bottles, and tight containers spotless with this heavy-duty Can Cleaning Brush from <strong>WASSERS & CO.</strong> Designed for deep cleaning, easy handling, and lasting durability.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Key Highlights -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#0A192F] mb-3">✨ Key Highlights</h3>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li>✔ <strong>L-Shape Design:</strong> Reaches deep corners & tough spots</li>
+                <li>✔ <strong>Nylon Bristles:</strong> Flexible, quick-drying, non-abrasive on interior surfaces</li>
+                <li>✔ <strong>Stainless Steel Handle:</strong> Durable, rust-resistant & long-lasting</li>
+                <li>✔ <strong>Lightweight & Easy Grip:</strong> Designed for everyday use</li>
+                <li>✔ <strong>Hanging Hole:</strong> Easy storage & quick air-drying</li>
+                <li>✔ <strong>Reusable & Eco-Friendly:</strong> Built to last</li>
+              </ul>
+            </div>
+
+            <!-- Product Benefits -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#0A192F] mb-3">📦 Product Benefits</h3>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li>✔ <strong>Effective Cleaning:</strong> Scrubs away residue inside cans without scratching</li>
+                <li>✔ <strong>Reach-Friendly Design:</strong> Long rotating flexible handle reaches awkward depths</li>
+                <li>✔ <strong>Rust-Resistant Build:</strong> High-grade stainless steel & bristles</li>
+                <li>✔ <strong>Hygienic Storage:</strong> Hanging hole reduces moisture & mildew retention</li>
+                <li>✔ <strong>Deformation-Free:</strong> Withstands repeated daily rinsing and use</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Usage & Care -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#0A192F] mb-2.5">🧼 Usage & Care Instructions</h3>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li>✔ Rinse thoroughly under running water after every use.</li>
+                <li>✔ Shake off excess water and hang by the hole to air-dry.</li>
+                <li>✔ Avoid harsh chemicals (strong acids/bases) to protect bristles & handle.</li>
+                <li>✔ Inspect periodically and replace if bristles become excessively worn.</li>
+              </ul>
+            </div>
+
+            <!-- Ideal For & Packaging -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#0A192F] mb-2.5">👨‍👩‍👧‍👦 Ideal For & Packaging</h3>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li>✔ Beverage cans, water capsules, bottles, jars & pitchers.</li>
+                <li>✔ Households, offices, cafeterias, and commercial kitchens.</li>
+                <li>✔ Packaged as a single unit in protective transit-safe packaging.</li>
+                <li>✔ Standard & Express delivery available across India.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- BUSINESS & BULK SUPPLY SECTION -->
-  <section id="business" class="py-16 bg-slate-50 border-t border-slate-200">
+  <section id="business" class="py-16 bg-white border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="gold-text text-xs font-bold uppercase tracking-[0.25em]">Commercial Solutions</span>
         <h2 class="text-3xl font-extrabold text-[#0A192F] mt-1">Tailored Hydration for Surat</h2>
       </div>
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-7 rounded-2xl border border-slate-200">
+        <div class="bg-slate-50 p-7 rounded-2xl border border-slate-200">
           <h3 class="font-bold text-lg text-[#0A192F]">Offices & Textile Markets</h3>
-          <p class="text-xs text-slate-500 mt-2 leading-relaxed">Scheduled daily 20L capsule replenishment across Ring Road, Salabatpura, Varachha, and Vesu with GST invoicing.</p>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">Scheduled daily 20L & 10L capsule replenishment across Ring Road, Salabatpura, Varachha, and Vesu with GST invoicing.</p>
         </div>
-        <div class="bg-white p-7 rounded-2xl border border-slate-200">
+        <div class="bg-slate-50 p-7 rounded-2xl border border-slate-200">
           <h3 class="font-bold text-lg text-[#0A192F]">Hotels & Fine Dining</h3>
           <p class="text-xs text-slate-500 mt-2 leading-relaxed">1L Executive and 500ml bottles crafted for premium table presentation and guest room hospitality.</p>
         </div>
-        <div class="bg-white p-7 rounded-2xl border border-slate-200">
+        <div class="bg-slate-50 p-7 rounded-2xl border border-slate-200">
           <h3 class="font-bold text-lg text-[#0A192F]">Weddings & Exhibitions</h3>
           <p class="text-xs text-slate-500 mt-2 leading-relaxed">Bulk 200ml and 500ml event cases delivered on schedule for banquets, conventions, and celebrations.</p>
         </div>
@@ -323,34 +485,7 @@
     </div>
   </section>
 
-  <!-- BRAND STORY & PURIFICATION PILLARS -->
-  <section id="about" class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-      <div class="space-y-5">
-        <span class="gold-text text-xs font-bold uppercase tracking-[0.25em]">The Wassers Difference</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0A192F]">From Purification to Pour.</h2>
-        <p class="text-slate-600 leading-relaxed">
-          Established in Surat in 2023, Wassers & Co. delivers pristine packaged drinking water engineered for purity, safety, and crisp taste. Every batch undergoes multi-stage Micro Filtration, RO, Mineral Balancing, UV Treatment, and Ozonation in strict compliance with FSSAI & BIS standards.
-        </p>
-      </div>
-      <div class="grid sm:grid-cols-3 gap-4">
-        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-          <p class="font-extrabold text-xl text-[#0A192F]">5-Stage</p>
-          <p class="text-xs text-slate-500 mt-1">RO, UV, Ozonation & Mineral Balance</p>
-        </div>
-        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-          <p class="font-extrabold text-xl text-[#0A192F]">BPA-Free</p>
-          <p class="text-xs text-slate-500 mt-1">Food-grade recyclable PET & capsules</p>
-        </div>
-        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-          <p class="font-extrabold text-xl text-[#0A192F]">Surat Fleet</p>
-          <p class="text-xs text-slate-500 mt-1">Scheduled doorstep & bulk delivery</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MULTI-COLUMN FOOTER (Supports both .png and .jpg logos automatically) -->
+  <!-- MULTI-COLUMN FOOTER -->
   <footer class="navy-bg text-slate-300 pt-16 pb-10 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
       <div class="space-y-4">
@@ -371,16 +506,20 @@
         <p class="text-xs text-slate-400 leading-relaxed">Premium Drinking Water Solutions • Serving Ring Road, Textile Markets, Vesu, Piplod, Adajan & Greater Surat.</p>
       </div>
       <div>
-        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Water Collections</h4>
         <ul class="space-y-2 text-xs">
-          <li><a href="https://app.wassersand.co" class="hover:text-[#C5A059]">Order Portal</a></li>
-          <li><button onclick="open20LModal('AM20L')" class="hover:text-[#C5A059] cursor-pointer">20L Capsules (6 Models)</button></li>
-          <li><a href="#custom" class="hover:text-[#C5A059]">Custom White-Labeling</a></li>
+          <li><button onclick="openCatalogModal('20L')" class="hover:text-[#C5A059] cursor-pointer">20L Capsules (₹100) — 6 Models</button></li>
+          <li><button onclick="openCatalogModal('10L')" class="hover:text-[#C5A059] cursor-pointer">10L Capsules (₹80) — 4 Models</button></li>
+          <li><button onclick="openCatalogModal('5L')" class="hover:text-[#C5A059] cursor-pointer">5L Capsules (₹60) — 3 Models</button></li>
+          <li><button onclick="openCatalogModal('1L')" class="hover:text-[#C5A059] cursor-pointer">1L Series (₹20) — 3 Models</button></li>
+          <li><button onclick="openCatalogModal('500ML')" class="hover:text-[#C5A059] cursor-pointer">500ml Series (₹10) — 2 Models</button></li>
+          <li><button onclick="openCatalogModal('200ML')" class="hover:text-[#C5A059] cursor-pointer">200ml Series (₹5) — 3 Models</button></li>
         </ul>
       </div>
       <div>
         <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Terms & Policies</h4>
         <ul class="space-y-2 text-xs">
+          <li><a href="https://app.wassersand.co" class="hover:text-[#C5A059]">Online Order Portal</a></li>
           <li><a href="https://app.wassersand.co/privacy.html" class="hover:text-[#C5A059]">Privacy Policy</a></li>
           <li><a href="https://app.wassersand.co/terms.html" class="hover:text-[#C5A059]">Terms & Conditions</a></li>
         </ul>
@@ -403,36 +542,41 @@
   </a>
 
   <!-- ===================================================================== -->
-  <!-- 20L CAPSULES COLLECTION MODAL WITH SUB-TABS FOR ALL 6 MODELS          -->
+  <!-- UNIVERSAL INTERACTIVE COLLECTION MODAL (20L, 10L, 5L, 1L, 500ML, 200ML) -->
   <!-- ===================================================================== -->
-  <div id="modal-20l" class="fixed inset-0 z-50 hidden bg-[#0A192F]/80 backdrop-blur-sm overflow-y-auto">
-    <div class="min-h-screen px-4 py-8 flex items-center justify-center">
+  <div id="catalog-modal" class="fixed inset-0 z-50 hidden bg-[#0A192F]/85 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-screen px-4 py-6 flex items-center justify-center">
       <div class="bg-white w-full max-w-5xl rounded-3xl shadow-2xl border border-[#C5A059]/40 overflow-hidden">
 
-        <!-- Modal Header -->
-        <div class="navy-bg text-white px-6 sm:px-8 py-5 flex items-center justify-between border-b border-white/10">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-[0.25em] gold-text">20 Litres Collection</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold">20L Water Capsules — Select Your Edition</h2>
+        <!-- Top Modal Header + Size Switcher -->
+        <div class="navy-bg text-white px-6 sm:px-8 py-5 border-b border-white/10">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-[0.25em] gold-text">WASSERS & CO. Product Explorer</span>
+              <h2 id="modal-category-title" class="text-xl sm:text-2xl font-extrabold">20L Water Capsules</h2>
+            </div>
+            <button onclick="closeCatalogModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C5A059] hover:text-[#0A192F] text-white font-bold text-lg flex items-center justify-center transition cursor-pointer">
+              ✕
+            </button>
           </div>
-          <button onclick="close20LModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C5A059] hover:text-[#0A192F] text-white font-bold text-lg flex items-center justify-center transition cursor-pointer">
-            ✕
-          </button>
+
+          <!-- Size Selector Pills (Switch between 20L, 10L, 5L, 1L, 500ML, 200ML right inside the modal) -->
+          <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-white/10">
+            <button onclick="switchCategory('20L')" id="cat-btn-20L" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">20L (₹100)</button>
+            <button onclick="switchCategory('10L')" id="cat-btn-10L" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">10L (₹80)</button>
+            <button onclick="switchCategory('5L')" id="cat-btn-5L" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">5L (₹60)</button>
+            <button onclick="switchCategory('1L')" id="cat-btn-1L" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">1L (₹20)</button>
+            <button onclick="switchCategory('500ML')" id="cat-btn-500ML" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">500ml (₹10)</button>
+            <button onclick="switchCategory('200ML')" id="cat-btn-200ML" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">200ml (₹5)</button>
+          </div>
         </div>
 
-        <!-- 6 Sub-Tabs Bar -->
-        <div class="bg-slate-100 px-6 py-3 border-b border-slate-200 flex flex-wrap gap-2">
-          <button onclick="select20LModel('AM20L')" id="tab-AM20L" class="tab-20l px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">AquaMax 20L</button>
-          <button onclick="select20LModel('CC20L')" id="tab-CC20L" class="tab-20l px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">CrystalClear 20L</button>
-          <button onclick="select20LModel('MQ20L')" id="tab-MQ20L" class="tab-20l px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">MegaQuench 20L</button>
-          <button onclick="select20LModel('OM20L')" id="tab-OM20L" class="tab-20l px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">OriginalMagic 20L</button>
-          <button onclick="select20LModel('PF20L')" id="tab-PF20L" class="tab-20l px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">PureFlow 20L</button>
-          <button onclick="select20LModel('PH20L')" id="tab-PH20L" class="tab-20l px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">PureHydrate 20L</button>
+        <!-- Variant Sub-Tabs Bar (Populated dynamically for the active size) -->
+        <div id="variant-subtabs" class="bg-slate-100 px-6 py-3 border-b border-slate-200 flex flex-wrap gap-2">
         </div>
 
-        <!-- Active Product Detail Body -->
-        <div id="modal-20l-content" class="p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-start">
-          <!-- Populated dynamically by JavaScript -->
+        <!-- Active Variant Full Details -->
+        <div id="modal-variant-content" class="p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-start">
         </div>
 
       </div>
@@ -440,7 +584,7 @@
   </div>
 
   <script>
-    // One-Time vs Monthly Plan Toggle
+    // Toggle Unit vs Bulk View on Homepage Cards
     function setPlan(plan) {
       const btnOne = document.getElementById('btn-onetime');
       const btnSub = document.getElementById('btn-subscribe');
@@ -460,154 +604,460 @@
       }
     }
 
-    // Complete Data for All 6 20L Capsule Editions (₹100 / Jar)
-    const capsules20L = {
-      AM20L: {
-        name: "AquaMax 20L",
-        tagline: "Maximum Volume, Pure Hydration",
-        sku: "AM20L",
+    // Complete Product Database Across All 6 Sizes & 21 Variants
+    const waterCatalog = {
+      "20L": {
+        title: "20 Litres Water Capsules (₹100 / Jar)",
+        imgPng: "images/sku-20l.png",
+        imgJpg: "images/sku-20l.jpg",
         price: "₹100 / Jar",
-        subPrice: "₹100 / Jar • Free Scheduled Doorstep Delivery",
-        description: "AquaMax 20L is a premium-grade water storage solution designed for everyday convenience and long-lasting durability. Crafted with high-quality BPA-free material, it ensures safe and hygienic water storage while maintaining a lightweight and user-friendly design. Perfect for households, offices, and outdoor use.",
-        dimensions: "Proportioned size for easy storage & handling. Wide-mouth opening for effortless filling, pouring, and cleaning.",
-        features: [
-          "Lightweight yet sturdy construction",
-          "Hygienic & refrigerator-safe design",
-          "Travel and storage-friendly 20L capacity",
-          "Ergonomic body shape for convenient grip & portability"
-        ],
-        assurance: "Trusted quality, right at your doorstep"
+        netQty: "20 Litres",
+        variants: [
+          {
+            sku: "AM20L",
+            name: "AquaMax 20L",
+            tagline: "Maximum Volume, Pure Hydration",
+            description: "AquaMax 20L is a premium-grade water storage solution designed for everyday convenience and long-lasting durability. Crafted with high-quality BPA-free material, it ensures safe and hygienic water storage while maintaining a lightweight and user-friendly design. Perfect for households, offices, and outdoor use.",
+            dimensions: "Proportioned size for easy storage & handling. Wide-mouth opening for effortless filling, pouring, and cleaning.",
+            features: [
+              "Lightweight yet sturdy construction",
+              "Hygienic & refrigerator-safe design",
+              "Travel and storage-friendly 20L capacity",
+              "Ergonomic body shape for convenient grip & portability"
+            ],
+            assurance: "Trusted quality, right at your doorstep"
+          },
+          {
+            sku: "CC20L",
+            name: "CrystalClear 20L",
+            tagline: "Pure Hydration, Maximum Clarity",
+            description: "CrystalClear 20L is a premium-quality water capsule designed to deliver unmatched purity and clarity. Built with high-grade BPA-free material, it ensures safe, hygienic, and crystal-clear water storage. Its durable yet lightweight design makes it ideal for home, office, and outdoor use, providing you with refreshing hydration every time.",
+            dimensions: "Balanced & ergonomic design with wide-mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Crystal-clear, hygienic water storage",
+              "Strong yet lightweight BPA-free body",
+              "Fridge-safe & reusable design",
+              "Easy-to-carry ergonomic grip & 20L high-capacity storage"
+            ],
+            assurance: "Pure clarity, delivered to your doorstep"
+          },
+          {
+            sku: "MQ20L",
+            name: "MegaQuench 20L",
+            tagline: "Ultimate Hydration, Unmatched Purity",
+            description: "MegaQuench 20L is a high capacity water storage capsule designed for those who value purity, convenience, and durability. Built with premium BPA-free materials, it guarantees safe and hygienic water storage while offering an ergonomic, lightweight structure for effortless use. Whether at home, in the office, or outdoors, MegaQuench 20L delivers hydration you can rely on.",
+            dimensions: "Optimized 20L size for balance & portability. Wide-mouth design ensures easy filling, pouring, and cleaning.",
+            features: [
+              "Extra-durable, lightweight body",
+              "Hygienic & refrigerator-safe design",
+              "20L capacity ideal for travel, events, and everyday storage",
+              "Ergonomic grip for easy handling & portability",
+              "Built to last with long-term usage assurance"
+            ],
+            assurance: "Trusted quality, right at your doorstep"
+          },
+          {
+            sku: "OM20L",
+            name: "OriginalMagic 20L",
+            tagline: "The Essence of Pure Hydration",
+            description: "OriginalMagic 20L brings together purity, strength, and convenience in one premium water storage capsule. Crafted with high-quality BPA-free materials, it ensures safe, hygienic, and long-lasting storage while maintaining a lightweight and ergonomic design. Perfectly suited for homes, offices, or outdoor activities, OriginalMagic 20L makes every sip truly refreshing.",
+            dimensions: "Proportioned 20L size with wide-mouth design for easy filling, pouring, and cleaning.",
+            features: [
+              "Premium, durable, and lightweight construction",
+              "Hygienic & refrigerator-safe design",
+              "20L capacity – ideal for home, office, and travel needs",
+              "Ergonomic shape with comfortable grip for effortless handling",
+              "Designed for reliability and long-term performance"
+            ],
+            assurance: "Trusted quality, right at your doorstep"
+          },
+          {
+            sku: "PF20L",
+            name: "PureFlow 20L",
+            tagline: "Nature's Best Hydration",
+            description: "PureFlow 20L is crafted to deliver the natural essence of safe and refreshing hydration in every drop. Made with premium BPA-free materials, this water capsule ensures purity, strength, and convenience for daily use. With its ergonomic lightweight design and refrigerator-safe build, PureFlow 20L is the perfect choice for homes, offices, and outdoor needs.",
+            dimensions: "Balanced 20L size with wide-mouth opening for effortless filling, pouring, and cleaning.",
+            features: [
+              "Eco-safe, lightweight & durable construction",
+              "Hygienic & refrigerator-safe for everyday use",
+              "20L large capacity suitable for family, office, or travel",
+              "Ergonomic body with easy-to-grip design for portability",
+              "Reliable, long-lasting solution for pure hydration"
+            ],
+            assurance: "Trusted quality, right at your doorstep"
+          },
+          {
+            sku: "PH20L",
+            name: "PureHydrate 20L",
+            tagline: "Ultimate Hydration, Unmatched Purity",
+            description: "PureHydrate 20L is engineered to deliver uncompromised purity and lasting freshness with every use. Designed with BPA-free, premium-grade materials, it ensures safe, hygienic, and reliable water storage. With its ergonomic, lightweight structure and wide-mouth design, PureHydrate 20L is the perfect choice for homes, offices, and outdoor lifestyles.",
+            dimensions: "Smart 20L size with wide-mouth opening for effortless filling, pouring, and cleaning.",
+            features: [
+              "Sturdy yet lightweight design for daily convenience",
+              "Hygienic, BPA-free & refrigerator-safe",
+              "Spacious 20L capacity ideal for household, office, or travel use",
+              "Ergonomic body with firm grip for easy handling",
+              "Built for durability and long-lasting hydration assurance"
+            ],
+            assurance: "Trusted quality, right at your doorstep"
+          }
+        ]
       },
-      CC20L: {
-        name: "CrystalClear 20L",
-        tagline: "Pure Hydration, Maximum Clarity",
-        sku: "CC20L",
-        price: "₹100 / Jar",
-        subPrice: "₹100 / Jar • Free Scheduled Doorstep Delivery",
-        description: "CrystalClear 20L is a premium-quality water capsule designed to deliver unmatched purity and clarity. Built with high-grade BPA-free material, it ensures safe, hygienic, and crystal-clear water storage. Its durable yet lightweight design makes it ideal for home, office, and outdoor use, providing you with refreshing hydration every time.",
-        dimensions: "Balanced & ergonomic design with wide-mouth opening for easy filling, pouring, and cleaning.",
-        features: [
-          "Crystal-clear, hygienic water storage",
-          "Strong yet lightweight BPA-free body",
-          "Fridge-safe & reusable design",
-          "Easy-to-carry ergonomic grip & 20L high-capacity storage"
-        ],
-        assurance: "Pure clarity, delivered to your doorstep"
+
+      "10L": {
+        title: "10 Litres Compact Capsules (₹80 / Jar)",
+        imgPng: "images/sku-10l.png",
+        imgJpg: "images/sku-20l.png",
+        price: "₹80 / Jar",
+        netQty: "10 Litres",
+        variants: [
+          {
+            sku: "BQ10L",
+            name: "BigQuench 10L",
+            tagline: "Your Source of Pure Hydration",
+            description: "BigQuench 10L is designed to provide safe, hygienic, and refreshing hydration in a compact and convenient size. Crafted with premium BPA-free material, it ensures long-lasting durability while maintaining a lightweight build for easy handling. Perfect for homes, offices, travel, and outdoor use, BigQuench 10L is your trusted source for pure hydration anytime, anywhere.",
+            dimensions: "Compact 10L size with ergonomic design and wide-mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Durable yet lightweight BPA-free construction",
+              "Compact 10L design perfect for small families, office desks, and travel",
+              "Fridge-safe & reusable for everyday convenience",
+              "Easy to grip ergonomic body for effortless portability",
+              "Reliable, hygienic, and long-lasting water storage solution"
+            ],
+            assurance: "Fresh hydration, delivered with care"
+          },
+          {
+            sku: "CS10L",
+            name: "ClearSpring 10L",
+            tagline: "Pure Hydration, Pure Satisfaction",
+            description: "ClearSpring 10L is a compact yet premium quality water capsule, designed to provide safe, hygienic, and refreshing hydration in every use. Made with high-grade BPA-free material, it combines durability with lightweight convenience, making it the perfect choice for homes, offices, travel, and outdoor needs. With ClearSpring 10L, every sip delivers pure satisfaction.",
+            dimensions: "Compact & ergonomic 10L design with wide mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Pure, hygienic & crystal clear water storage",
+              "Strong yet lightweight BPA-free body",
+              "Compact 10L size perfect for homes, offices & travel",
+              "Fridge safe & reusable design",
+              "Ergonomic grip for easy portability and daily convenience"
+            ],
+            assurance: "Pure satisfaction, delivered to your doorstep"
+          },
+          {
+            sku: "PW10L",
+            name: "PureWave 10L",
+            tagline: "Maximum Hydration, Maximum Value",
+            description: "PureWave 10L is the perfect blend of purity, durability, and everyday convenience. Designed with premium BPA-free material, it ensures safe and hygienic water storage while remaining lightweight and easy to carry. With its compact yet spacious 10L capacity, PureWave 10L is ideal for homes, offices, and travel, delivering hydration with maximum value in every drop.",
+            dimensions: "Compact 10L ergonomic design with wide mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Hygienic, crystal clear water storage",
+              "Lightweight yet durable BPA-free body",
+              "10L compact capacity perfect for home, office & outdoor use",
+              "Fridge safe & reusable for everyday convenience",
+              "Ergonomic grip for comfortable handling & portability"
+            ],
+            assurance: "Maximum value, delivered to your doorstep"
+          },
+          {
+            sku: "VF10L",
+            name: "VitalFlow 10L",
+            tagline: "Clear Choice for Hydration",
+            description: "VitalFlow 10L is thoughtfully designed to provide safe, pure, and refreshing hydration in a convenient size. Built with high-quality BPA-free material, it ensures hygienic water storage while being lightweight, durable, and easy to handle. With its compact 10L capacity, VitalFlow 10L is the clear choice for homes, offices, and travel, delivering hydration you can trust.",
+            dimensions: "Compact & ergonomic 10L design with wide mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Safe & hygienic BPA-free construction",
+              "Lightweight yet strong build for long-lasting use",
+              "10L compact size ideal for home, office & outdoor storage",
+              "Fridge safe & reusable for daily hydration needs",
+              "Ergonomic grip for effortless carrying & portability"
+            ],
+            assurance: "Clear choice, delivered to your doorstep"
+          }
+        ]
       },
-      MQ20L: {
-        name: "MegaQuench 20L",
-        tagline: "Ultimate Hydration, Unmatched Purity",
-        sku: "MQ20L",
-        price: "₹100 / Jar",
-        subPrice: "₹100 / Jar • Free Scheduled Doorstep Delivery",
-        description: "MegaQuench 20L is a high capacity water storage capsule designed for those who value purity, convenience, and durability. Built with premium BPA-free materials, it guarantees safe and hygienic water storage while offering an ergonomic, lightweight structure for effortless use. Whether at home, in the office, or outdoors, MegaQuench 20L delivers hydration you can rely on.",
-        dimensions: "Optimized 20L size for balance & portability. Wide-mouth design ensures easy filling, pouring, and cleaning.",
-        features: [
-          "Extra-durable, lightweight body",
-          "Hygienic & refrigerator-safe design",
-          "20L capacity ideal for travel, events, and everyday storage",
-          "Ergonomic grip for easy handling & portability",
-          "Built to last with long-term usage assurance"
-        ],
-        assurance: "Trusted quality, right at your doorstep"
+
+      "5L": {
+        title: "5 Litres Handy Capsules (₹60 / Jar)",
+        imgPng: "images/sku-5l.png",
+        imgJpg: "images/sku-1l.png",
+        price: "₹60 / Jar",
+        netQty: "5 Litres",
+        variants: [
+          {
+            sku: "AF5L",
+            name: "AquaFlow 5L",
+            tagline: "Long Lasting Hydration, Delivered to Your Door",
+            description: "AquaFlow 5L is a compact, lightweight, and durable water capsule crafted to provide safe, hygienic, and refreshing hydration. Made with high-quality BPA-free material, it ensures long-lasting purity while being easy to carry and store. With its convenient 5L capacity, AquaFlow 5L is perfect for homes, offices, and outdoor activities, making hydration simple and accessible.",
+            dimensions: "Compact 5L ergonomic design with wide mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Safe & hygienic BPA-free body",
+              "Lightweight yet sturdy construction",
+              "Compact 5L size ideal for personal, office & travel use",
+              "Fridge safe & reusable for everyday convenience",
+              "Easy to grip ergonomic design for portability"
+            ],
+            assurance: "Long-lasting hydration, delivered to your door"
+          },
+          {
+            sku: "HH5L",
+            name: "HandyHydrate 5L",
+            tagline: "Convenient Hydration, Anytime, Anywhere",
+            description: "HandyHydrate 5L is designed for those who value both convenience and purity. Built with high-quality BPA-free material, it ensures safe and hygienic water storage while being compact, lightweight, and durable. With its easy-to-carry 5L capacity, HandyHydrate 5L is the perfect hydration companion for homes, offices, travel, and outdoor activities offering fresh water anytime, anywhere.",
+            dimensions: "Portable 5L ergonomic design with wide mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Hygienic & BPA-free durable construction",
+              "Lightweight, compact & travel-friendly",
+              "5L capacity perfect for daily home, office & outdoor use",
+              "Fridge safe & reusable for long-term hydration needs",
+              "Ergonomic grip for easy portability & convenience"
+            ],
+            assurance: "Convenient hydration, delivered to your doorstep"
+          },
+          {
+            sku: "MH5L",
+            name: "MegaHydrate 5L",
+            tagline: "Maximum Hydration, Maximum Convenience",
+            description: "MegaHydrate 5L is built to deliver the perfect balance of hydration, durability, and ease of use. Crafted from high-quality BPA-free material, it ensures safe and hygienic water storage every time. With its sturdy yet lightweight design, MegaHydrate 5L is the ideal solution for homes, offices, and outdoor needs offering maximum convenience in a compact 5L capacity.",
+            dimensions: "Compact & ergonomic 5L design with wide mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Strong & hygienic BPA-free construction",
+              "Lightweight, durable & easy to handle",
+              "5L storage capacity suited for home, office & travel use",
+              "Fridge safe & reusable design for everyday hydration",
+              "Ergonomic grip for effortless portability & convenience"
+            ],
+            assurance: "Maximum hydration, maximum convenience delivered to your doorstep"
+          }
+        ]
       },
-      OM20L: {
-        name: "OriginalMagic 20L",
-        tagline: "The Essence of Pure Hydration",
-        sku: "OM20L",
-        price: "₹100 / Jar",
-        subPrice: "₹100 / Jar • Free Scheduled Doorstep Delivery",
-        description: "OriginalMagic 20L brings together purity, strength, and convenience in one premium water storage capsule. Crafted with high-quality BPA-free materials, it ensures safe, hygienic, and long-lasting storage while maintaining a lightweight and ergonomic design. Perfectly suited for homes, offices, or outdoor activities, OriginalMagic 20L makes every sip truly refreshing.",
-        dimensions: "Proportioned 20L size with wide-mouth design for easy filling, pouring, and cleaning.",
-        features: [
-          "Premium, durable, and lightweight construction",
-          "Hygienic & refrigerator-safe design",
-          "20L capacity – ideal for home, office, and travel needs",
-          "Ergonomic shape with comfortable grip for effortless handling",
-          "Designed for reliability and long-term performance"
-        ],
-        assurance: "Trusted quality, right at your doorstep"
+
+      "1L": {
+        title: "1 Litre Executive Series (₹20 / Bottle)",
+        imgPng: "images/sku-1l.png",
+        imgJpg: "images/sku-1l.jpg",
+        price: "₹20 / Bottle",
+        netQty: "1 Litre",
+        variants: [
+          {
+            sku: "EF1L",
+            name: "EasyFlow 1L",
+            tagline: "Pure Hydration, Anytime, Anywhere",
+            description: "EasyFlow 1L is a compact and convenient water capsule designed to provide safe, hygienic, and refreshing hydration wherever you go. Made with high-quality BPA-free material, it ensures purity and durability in a lightweight design. With its 1L capacity, EasyFlow 1L is perfect for personal use at home, office, travel, or outdoor activities offering pure hydration anytime, anywhere.",
+            dimensions: "Compact 1L ergonomic design with wide mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Hygienic & BPA-free durable construction",
+              "Lightweight, compact, and travel friendly",
+              "1L personal size capacity ideal for daily use, office, or travel",
+              "Fridge safe & reusable for convenience",
+              "Ergonomic grip for easy portability and handling"
+            ],
+            assurance: "Pure hydration, delivered to your doorstep"
+          },
+          {
+            sku: "FS1L",
+            name: "FreshSip 1L",
+            tagline: "Crisp Refreshment, Anytime, Anywhere",
+            description: "FreshSip 1L is a compact, portable water capsule designed to provide safe, hygienic, and refreshing hydration whenever you need it. Crafted from premium BPA-free material, it ensures durability and purity in a lightweight design. With its convenient 1L capacity, FreshSip 1L is ideal for personal use at home, office, travel, or outdoor activities offering crisp refreshment anytime, anywhere.",
+            dimensions: "Compact 1L ergonomic design with wide mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Hygienic & BPA-free durable construction",
+              "Lightweight, portable & travel friendly",
+              "1L personal size capacity perfect for daily use, office, or outdoor activities",
+              "Fridge safe & reusable for convenience",
+              "Ergonomic grip for effortless handling and portability"
+            ],
+            assurance: "Crisp refreshment, delivered to your doorstep"
+          },
+          {
+            sku: "PQ1L",
+            name: "PureQuench 1L",
+            tagline: "Unmatched Purity, Anytime, Anywhere",
+            description: "PureQuench 1L is a compact and convenient water capsule designed to provide safe, hygienic, and refreshing hydration wherever you go. Crafted from premium BPA-free material, it ensures durability, purity, and reliability in a lightweight design. With its 1L capacity, PureQuench 1L is perfect for personal use at home, office, travel, or outdoor activities delivering unmatched purity anytime, anywhere.",
+            dimensions: "Compact 1L ergonomic design with wide mouth opening for easy filling, pouring, and cleaning.",
+            features: [
+              "Hygienic & BPA-free durable construction",
+              "Lightweight, portable & travel friendly",
+              "1L personal size capacity ideal for daily use, office, or outdoor activities",
+              "Fridge safe & reusable for convenience",
+              "Ergonomic grip for easy handling and portability"
+            ],
+            assurance: "Unmatched purity, delivered to your doorstep"
+          }
+        ]
       },
-      PF20L: {
-        name: "PureFlow 20L",
-        tagline: "Nature's Best Hydration",
-        sku: "PF20L",
-        price: "₹100 / Jar",
-        subPrice: "₹100 / Jar • Free Scheduled Doorstep Delivery",
-        description: "PureFlow 20L is crafted to deliver the natural essence of safe and refreshing hydration in every drop. Made with premium BPA-free materials, this water capsule ensures purity, strength, and convenience for daily use. With its ergonomic lightweight design and refrigerator-safe build, PureFlow 20L is the perfect choice for homes, offices, and outdoor needs.",
-        dimensions: "Balanced 20L size with wide-mouth opening for effortless filling, pouring, and cleaning.",
-        features: [
-          "Eco-safe, lightweight & durable construction",
-          "Hygienic & refrigerator-safe for everyday use",
-          "20L large capacity suitable for family, office, or travel",
-          "Ergonomic body with easy-to-grip design for portability",
-          "Reliable, long-lasting solution for pure hydration"
-        ],
-        assurance: "Trusted quality, right at your doorstep"
+
+      "500ML": {
+        title: "500 ML Active Series (₹10 / Bottle)",
+        imgPng: "images/sku-500ml.png",
+        imgJpg: "images/sku-500ml.jpg",
+        price: "₹10 / Bottle",
+        netQty: "500 ML",
+        variants: [
+          {
+            sku: "QQ500ML",
+            name: "QuickQuench 500 ML",
+            tagline: "Instant Hydration, Anytime",
+            description: "QuickQuench 500 ML is a compact and ultra portable water capsule designed to provide safe, hygienic, and instant hydration wherever you go. Crafted from premium BPA-free material, it ensures purity, durability, and reliability in a lightweight design. With its 500 ML capacity, QuickQuench 500 ML is perfect for personal use at home, office, travel, or outdoor activities, offering hydration anytime, anywhere.",
+            dimensions: "Compact 500 ML ergonomic design with easy filling, pouring, and cleaning.",
+            features: [
+              "Hygienic & BPA-free durable construction",
+              "Lightweight, compact & travel friendly",
+              "500 ML personal size capacity ideal for daily use, office, or outdoor activities",
+              "Fridge safe & reusable for convenience",
+              "Ergonomic grip for easy handling and portability"
+            ],
+            assurance: "Instant hydration, delivered to your doorstep"
+          },
+          {
+            sku: "TB500ML",
+            name: "ThirstBuster 500 ML",
+            tagline: "Your Ultimate Hydration Solution",
+            description: "ThirstBuster 500 ML is a compact, portable water capsule designed to deliver safe, hygienic, and refreshing hydration whenever you need it. Made from premium BPA-free material, it ensures purity, durability, and reliability in a lightweight design. With its 500 ML capacity, ThirstBuster 500 ML is ideal for personal use at home, office, travel, or outdoor activities, giving you ultimate hydration on the go.",
+            dimensions: "Compact 500 ML ergonomic design with easy filling, pouring, and cleaning.",
+            features: [
+              "Hygienic & BPA-free durable construction",
+              "Lightweight, compact & travel friendly",
+              "500 ML personal-size capacity ideal for daily use, office, or outdoor activities",
+              "Fridge safe & reusable for convenience",
+              "Ergonomic grip for easy handling and portability"
+            ],
+            assurance: "Ultimate hydration, delivered to your doorstep"
+          }
+        ]
       },
-      PH20L: {
-        name: "PureHydrate 20L",
-        tagline: "Ultimate Hydration, Unmatched Purity",
-        sku: "PH20L",
-        price: "₹100 / Jar",
-        subPrice: "₹100 / Jar • Free Scheduled Doorstep Delivery",
-        description: "PureHydrate 20L is engineered to deliver uncompromised purity and lasting freshness with every use. Designed with BPA-free, premium-grade materials, it ensures safe, hygienic, and reliable water storage. With its ergonomic, lightweight structure and wide-mouth design, PureHydrate 20L is the perfect choice for homes, offices, and outdoor lifestyles.",
-        dimensions: "Smart 20L size with wide-mouth opening for effortless filling, pouring, and cleaning.",
-        features: [
-          "Sturdy yet lightweight design for daily convenience",
-          "Hygienic, BPA-free & refrigerator-safe",
-          "Spacious 20L capacity ideal for household, office, or travel use",
-          "Ergonomic body with firm grip for easy handling",
-          "Built for durability and long-lasting hydration assurance"
-        ],
-        assurance: "Trusted quality, right at your doorstep"
+
+      "200ML": {
+        title: "200 ML Hospitality Mini Series (₹5 / Bottle)",
+        imgPng: "images/sku-200ml.png",
+        imgJpg: "images/sku-200ml.jpg",
+        price: "₹5 / Bottle",
+        netQty: "200 ML",
+        variants: [
+          {
+            sku: "MS200ML",
+            name: "MiniSip 200 ML",
+            tagline: "Refreshment in Every Sip",
+            description: "MiniSip 200 ML is a compact and ultra portable water capsule designed to provide safe, hygienic, and refreshing hydration whenever you need it. Crafted from premium BPA-free material, it ensures purity, durability, and reliability in a lightweight design. With its 200 ML capacity, MiniSip 200 ML is perfect for personal use at home, office, travel, or outdoor activities, offering refreshment in every sip.",
+            dimensions: "Compact 200 ML ergonomic design with easy filling, pouring, and cleaning.",
+            features: [
+              "Hygienic & BPA-free durable construction",
+              "Lightweight, ultra compact & travel friendly",
+              "200 ML personal size capacity ideal for quick refreshment, office, or outdoor use",
+              "Fridge safe & reusable for convenience",
+              "Ergonomic grip for easy handling and portability"
+            ],
+            assurance: "Refreshment, delivered to your doorstep"
+          },
+          {
+            sku: "PS200ML",
+            name: "PureSip 200 ML",
+            tagline: "Pure Hydration, Anytime, Anywhere",
+            description: "PureSip 200 ML is a compact and ultra portable water capsule designed to deliver safe, hygienic, and refreshing hydration wherever you go. Made from premium BPA-free material, it ensures purity, durability, and reliability in a lightweight design. With its 200 ML capacity, PureSip 200 ML is ideal for personal use at home, office, travel, or outdoor activities, offering pure hydration anytime, anywhere.",
+            dimensions: "Compact 200 ML ergonomic design with easy filling, pouring, and cleaning.",
+            features: [
+              "Hygienic & BPA-free durable construction",
+              "Lightweight, ultra compact & travel friendly",
+              "200 ML personal size capacity ideal for quick hydration, office, or outdoor use",
+              "Fridge safe & reusable for convenience",
+              "Ergonomic grip for easy handling and portability"
+            ],
+            assurance: "Pure hydration, delivered to your doorstep"
+          },
+          {
+            sku: "TQ200ML",
+            name: "TinyQuench 200 ML",
+            tagline: "Sip Your Way to Refreshment",
+            description: "TinyQuench 200 ML is a compact and ultra portable water capsule designed to provide safe, hygienic, and refreshing hydration wherever you go. Crafted from premium BPA-free material, it ensures purity, durability, and reliability in a lightweight design. With its 200 ML capacity, TinyQuench 200 ML is perfect for personal use at home, office, travel, or outdoor activities, letting you sip your way to refreshment anytime, anywhere.",
+            dimensions: "Compact 200 ML ergonomic design with easy filling, pouring, and cleaning.",
+            features: [
+              "Hygienic & BPA-free durable construction",
+              "Lightweight, ultra compact & travel friendly",
+              "200 ML personal-size capacity ideal for quick hydration, office, or outdoor use",
+              "Fridge safe & reusable for convenience",
+              "Ergonomic grip for easy handling and portability"
+            ],
+            assurance: "Refreshment, delivered to your doorstep"
+          }
+        ]
       }
     };
 
-    function open20LModal(defaultSku) {
-      document.getElementById('modal-20l').classList.remove('hidden');
+    let activeCatKey = "20L";
+
+    function openCatalogModal(catKey) {
+      document.getElementById('catalog-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      select20LModel(defaultSku || 'AM20L');
+      switchCategory(catKey || '20L');
     }
 
-    function close20LModal() {
-      document.getElementById('modal-20l').classList.add('hidden');
+    function closeCatalogModal() {
+      document.getElementById('catalog-modal').classList.add('hidden');
       document.body.style.overflow = '';
     }
 
-    function select20LModel(sku) {
-      const item = capsules20L[sku];
+    function switchCategory(catKey) {
+      activeCatKey = catKey;
+      const category = waterCatalog[catKey];
+      if (!category) return;
+
+      document.getElementById('modal-category-title').textContent = category.title;
+
+      // Highlight active size pill
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.remove('gold-bg', 'text-[#0A192F]');
+        btn.classList.add('bg-white/10', 'text-white');
+      });
+      const activePill = document.getElementById('cat-btn-' + catKey);
+      if (activePill) {
+        activePill.classList.add('gold-bg', 'text-[#0A192F]');
+        activePill.classList.remove('bg-white/10', 'text-white');
+      }
+
+      // Render sub-tabs for all variants inside this size
+      const subtabsContainer = document.getElementById('variant-subtabs');
+      subtabsContainer.innerHTML = category.variants.map((v, idx) => `
+        <button onclick="renderVariant('${catKey}', ${idx})" id="vtab-${idx}" class="vtab-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+          ${v.name}
+        </button>
+      `).join('');
+
+      // Show first variant by default
+      renderVariant(catKey, 0);
+    }
+
+    function renderVariant(catKey, index) {
+      const category = waterCatalog[catKey];
+      const item = category.variants[index];
       if (!item) return;
 
-      // Update active sub-tab styling
-      document.querySelectorAll('.tab-20l').forEach(btn => {
+      // Style active variant sub-tab
+      document.querySelectorAll('.vtab-btn').forEach(btn => {
         btn.classList.remove('navy-bg', 'text-white', 'shadow');
         btn.classList.add('bg-white', 'text-[#0A192F]', 'border', 'border-slate-200');
       });
-      const activeBtn = document.getElementById('tab-' + sku);
-      activeBtn.classList.add('navy-bg', 'text-white', 'shadow');
-      activeBtn.classList.remove('bg-white', 'text-[#0A192F]', 'border', 'border-slate-200');
+      const activeVTab = document.getElementById('vtab-' + index);
+      if (activeVTab) {
+        activeVTab.classList.add('navy-bg', 'text-white', 'shadow');
+        activeVTab.classList.remove('bg-white', 'text-[#0A192F]', 'border', 'border-slate-200');
+      }
 
-      const waMsg = encodeURIComponent(`Hello Wassers & Co., I would like to order ${item.name} (Model: ${item.sku}) - 20L Water Capsule at ₹100 / Jar.`);
-      const featuresList = item.features.map(f => `<li class="flex items-start space-x-2"><span class="text-emerald-600 font-bold">✔</span><span>${f}</span></li>`).join('');
+      const waMsg = encodeURIComponent(`Hello Wassers & Co., I would like to order ${item.name} (Model: ${item.sku} | ${category.netQty}) at ${category.price}.`);
+      const featuresHtml = item.features.map(f => `<li class="flex items-start space-x-2"><span class="text-emerald-600 font-bold">✔</span><span>${f}</span></li>`).join('');
 
-      document.getElementById('modal-20l-content').innerHTML = `
+      document.getElementById('modal-variant-content').innerHTML = `
         <!-- Left Image & Quick Order Column -->
         <div class="lg:col-span-5 space-y-4">
           <div class="aspect-square rounded-2xl bg-slate-50 border border-slate-200 p-6 flex items-center justify-center">
             <img
-              src="images/sku-20l.png"
-              onerror="this.src='images/sku-20l.jpg'; this.onerror=null;"
+              src="${category.imgPng}"
+              onerror="this.src='${category.imgJpg}'; this.onerror=null;"
               alt="${item.name}"
               class="w-full h-full object-contain"
             />
           </div>
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
             <div class="flex items-baseline justify-between">
-              <span class="text-xs font-bold uppercase text-slate-500">Capsule Price</span>
-              <span class="text-2xl font-extrabold text-[#0A192F]">${item.price}</span>
+              <span class="text-xs font-bold uppercase text-slate-500">Unit Price</span>
+              <span class="text-2xl font-extrabold text-[#0A192F]">${category.price}</span>
             </div>
-            <p class="text-xs text-[#C5A059] font-semibold mt-1">${item.subPrice}</p>
             <p class="text-[11px] text-emerald-700 font-semibold mt-2">🆓 Free Delivery Available • ${item.assurance}</p>
           </div>
           <div class="grid grid-cols-2 gap-3">
@@ -620,7 +1070,7 @@
           </div>
         </div>
 
-        <!-- Right Technical Specs & Features Column -->
+        <!-- Right Technical Details & Key Features Column -->
         <div class="lg:col-span-7 space-y-5">
           <div>
             <span class="inline-block px-3 py-1 rounded-full bg-[#C5A059]/15 text-[#0A192F] font-bold text-xs">WSIN / Model: ${item.sku}</span>
@@ -633,7 +1083,7 @@
           <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0A192F] mb-2.5">🌟 Key Features</h4>
             <ul class="space-y-1.5 text-xs text-slate-700">
-              ${featuresList}
+              ${featuresHtml}
             </ul>
           </div>
 
@@ -641,14 +1091,14 @@
           <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0A192F] mb-2.5">🌟 Technical Details</h4>
             <div class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-slate-700">
-              <p><span class="font-semibold text-[#0A192F]">Material Type:</span> BPA-Free</p>
-              <p><span class="font-semibold text-[#0A192F]">Care Instructions:</span> Fridge Safe</p>
-              <p><span class="font-semibold text-[#0A192F]">Net Quantity:</span> 20 Litres</p>
+              <p><span class="font-semibold text-[#0A192F]">Capsule Material Type:</span> BPA-Free</p>
+              <p><span class="font-semibold text-[#0A192F]">Product Care:</span> Fridge Safe</p>
+              <p><span class="font-semibold text-[#0A192F]">Net Quantity:</span> ${category.netQty}</p>
               <p><span class="font-semibold text-[#0A192F]">Model / WSIN:</span> ${item.sku}</p>
               <p><span class="font-semibold text-[#0A192F]">Generic Name:</span> Water Capsule</p>
               <p><span class="font-semibold text-[#0A192F]">Included:</span> 1 Water Capsule</p>
               <p><span class="font-semibold text-[#0A192F]">Re-Seller:</span> WASSERS & CO.</p>
-              <p><span class="font-semibold text-[#0A192F]">Origin:</span> India (Surat, Gujarat)</p>
+              <p><span class="font-semibold text-[#0A192F]">Re-Packer:</span> WASSERS & CO., Surat, Gujarat, India</p>
             </div>
             <p class="text-xs text-slate-700 mt-2 pt-2 border-t border-slate-200">
               <span class="font-semibold text-[#0A192F]">Dimensions:</span> ${item.dimensions}
