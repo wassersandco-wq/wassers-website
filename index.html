@@ -29,7 +29,7 @@
   <header class="sticky top-0 z-40 navy-bg/95 backdrop-blur border-b border-white/10 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <!-- Official Wassers & Co. Globe Emblem + 3D Wordmark (.png with .jpg fallback) -->
-      <a href="#" class="flex items-center space-x-3">
+      <a href="index.html" class="flex items-center space-x-3">
         <img
           src="images/logo-icon.png"
           onerror="this.src='images/logo-icon.jpg'; this.classList.add('logo-blend'); this.onerror=null;"
@@ -44,12 +44,12 @@
         />
       </a>
 
-      <!-- Clean Desktop Nav -->
+      <!-- Clean Desktop Nav (Includes Our Services link) -->
       <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-white">
         <button onclick="openCatalogModal('20L')" class="hover:text-[#C5A059] transition cursor-pointer">Water Capsules</button>
         <a href="#featured" class="hover:text-[#C5A059] transition">All Sizes</a>
+        <a href="services.html" class="hover:text-[#C5A059] transition">Our Services</a>
         <a href="#accessories" class="hover:text-[#C5A059] transition">Accessories</a>
-        <a href="#business" class="hover:text-[#C5A059] transition">Business & Bulk</a>
         <a href="#custom" class="hover:text-[#C5A059] transition">Custom Branding</a>
       </nav>
 
@@ -81,9 +81,9 @@
           <a href="https://app.wassersand.co" class="px-8 py-4 rounded-full gold-bg text-[#0A192F] font-bold text-sm tracking-wider uppercase hover:opacity-95 transition shadow-lg">
             Shop Water Now
           </a>
-          <button onclick="openCatalogModal('20L')" class="px-8 py-4 rounded-full border border-white/30 text-white font-bold text-sm tracking-wider uppercase hover:border-[#C5A059] hover:text-[#C5A059] transition cursor-pointer">
-            Explore All 21 Variants
-          </button>
+          <a href="services.html" class="px-8 py-4 rounded-full border border-white/30 text-white font-bold text-sm tracking-wider uppercase hover:border-[#C5A059] hover:text-[#C5A059] transition">
+            Explore Our Services
+          </a>
         </div>
       </div>
 
@@ -408,7 +408,7 @@
             <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#0A192F] mb-3">📦 Product Benefits</h3>
               <ul class="space-y-1.5 text-xs text-slate-700">
-                <li>✔ <strong>Effective Cleaning:</strong> Scrubs away residue inside cans without scratching</li>
+                <li>✔ <strong>Effective Cleaning:</strong> Scrubs away residue inside cans without damaging the finish</li>
                 <li>✔ <strong>Reach-Friendly Design:</strong> Long rotating flexible handle reaches awkward depths</li>
                 <li>✔ <strong>Rust-Resistant Build:</strong> High-grade stainless steel & bristles</li>
                 <li>✔ <strong>Hygienic Storage:</strong> Hanging hole reduces moisture & mildew retention</li>
@@ -466,6 +466,11 @@
           <p class="text-xs text-slate-500 mt-2 leading-relaxed">Bulk 200ml and 500ml event cases delivered on schedule for banquets, conventions, and celebrations.</p>
         </div>
       </div>
+      <div class="text-center mt-10">
+        <a href="services.html" class="inline-block px-8 py-4 rounded-full navy-bg text-white text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#0A192F] transition shadow">
+          View All 22 Hydration Services →
+        </a>
+      </div>
     </div>
   </section>
 
@@ -517,8 +522,9 @@
         </ul>
       </div>
       <div>
-        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Terms & Policies</h4>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Services & Policies</h4>
         <ul class="space-y-2 text-xs">
+          <li><a href="services.html" class="hover:text-[#C5A059]">All 22 Hydration Services</a></li>
           <li><a href="https://app.wassersand.co" class="hover:text-[#C5A059]">Online Order Portal</a></li>
           <li><a href="https://app.wassersand.co/privacy.html" class="hover:text-[#C5A059]">Privacy Policy</a></li>
           <li><a href="https://app.wassersand.co/terms.html" class="hover:text-[#C5A059]">Terms & Conditions</a></li>
@@ -560,7 +566,7 @@
             </button>
           </div>
 
-          <!-- Size Selector Pills (Switch between 20L, 10L, 5L, 1L, 500ML, 200ML right inside the modal) -->
+          <!-- Size Selector Pills -->
           <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-white/10">
             <button onclick="switchCategory('20L')" id="cat-btn-20L" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">20L (₹100)</button>
             <button onclick="switchCategory('10L')" id="cat-btn-10L" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">10L (₹80)</button>
@@ -571,7 +577,7 @@
           </div>
         </div>
 
-        <!-- Variant Sub-Tabs Bar (Populated dynamically for the active size) -->
+        <!-- Variant Sub-Tabs Bar -->
         <div id="variant-subtabs" class="bg-slate-100 px-6 py-3 border-b border-slate-200 flex flex-wrap gap-2">
         </div>
 
@@ -584,7 +590,6 @@
   </div>
 
   <script>
-    // Toggle Unit vs Bulk View on Homepage Cards
     function setPlan(plan) {
       const btnOne = document.getElementById('btn-onetime');
       const btnSub = document.getElementById('btn-subscribe');
@@ -604,7 +609,6 @@
       }
     }
 
-    // Complete Product Database Across All 6 Sizes & 21 Variants
     const waterCatalog = {
       "20L": {
         title: "20 Litres Water Capsules (₹100 / Jar)",
@@ -1000,7 +1004,6 @@
 
       document.getElementById('modal-category-title').textContent = category.title;
 
-      // Highlight active size pill
       document.querySelectorAll('.cat-pill').forEach(btn => {
         btn.classList.remove('gold-bg', 'text-[#0A192F]');
         btn.classList.add('bg-white/10', 'text-white');
@@ -1011,7 +1014,6 @@
         activePill.classList.remove('bg-white/10', 'text-white');
       }
 
-      // Render sub-tabs for all variants inside this size
       const subtabsContainer = document.getElementById('variant-subtabs');
       subtabsContainer.innerHTML = category.variants.map((v, idx) => `
         <button onclick="renderVariant('${catKey}', ${idx})" id="vtab-${idx}" class="vtab-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition cursor-pointer">
@@ -1019,7 +1021,6 @@
         </button>
       `).join('');
 
-      // Show first variant by default
       renderVariant(catKey, 0);
     }
 
@@ -1028,7 +1029,6 @@
       const item = category.variants[index];
       if (!item) return;
 
-      // Style active variant sub-tab
       document.querySelectorAll('.vtab-btn').forEach(btn => {
         btn.classList.remove('navy-bg', 'text-white', 'shadow');
         btn.classList.add('bg-white', 'text-[#0A192F]', 'border', 'border-slate-200');
@@ -1043,7 +1043,6 @@
       const featuresHtml = item.features.map(f => `<li class="flex items-start space-x-2"><span class="text-emerald-600 font-bold">✔</span><span>${f}</span></li>`).join('');
 
       document.getElementById('modal-variant-content').innerHTML = `
-        <!-- Left Image & Quick Order Column -->
         <div class="lg:col-span-5 space-y-4">
           <div class="aspect-square rounded-2xl bg-slate-50 border border-slate-200 p-6 flex items-center justify-center">
             <img
@@ -1070,7 +1069,6 @@
           </div>
         </div>
 
-        <!-- Right Technical Details & Key Features Column -->
         <div class="lg:col-span-7 space-y-5">
           <div>
             <span class="inline-block px-3 py-1 rounded-full bg-[#C5A059]/15 text-[#0A192F] font-bold text-xs">WSIN / Model: ${item.sku}</span>
@@ -1079,7 +1077,6 @@
             <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">${item.description}</p>
           </div>
 
-          <!-- Key Features -->
           <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0A192F] mb-2.5">🌟 Key Features</h4>
             <ul class="space-y-1.5 text-xs text-slate-700">
@@ -1087,7 +1084,6 @@
             </ul>
           </div>
 
-          <!-- Technical Details Grid -->
           <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#0A192F] mb-2.5">🌟 Technical Details</h4>
             <div class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-slate-700">
@@ -1105,7 +1101,6 @@
             </p>
           </div>
 
-          <!-- Contact & Assurance Strip -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-1">
             <span>📞 846 - WASSERS (9277377)</span>
             <span>📩 wassersandco@gmail.com</span>
