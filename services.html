@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services | WASSERS & CO. — Pure Hydration Solutions</title>
+  <link rel="icon" type="image/png" href="images/logo-icon.png" />
+  <link rel="alternate icon" type="image/jpeg" href="images/logo-icon.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; color: #0A192F; background-color: #FFFFFF; }
+    h1, h2, h3, .brand-font { font-family: 'Montserrat', sans-serif; }
+    .navy-bg { background-color: #0A192F; }
+    .gold-text { color: #C5A059; }
+    .gold-bg { background-color: #C5A059; }
+    .gold-border { border-color: #C5A059; }
+    .logo-blend { mix-blend-mode: lighten; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#050d1a] text-white text-xs py-2 px-4 text-center tracking-wider border-b border-white/10">
+    365 × 24 × 7 DEDICATED SUPPORT • CALL OR WHATSAPP: <a href="tel:+918469277377" class="gold-text font-semibold">+91 846-WASSERS (9277377)</a>
+  </div>
+
+  <!-- STICKY HEADER NAVIGATION -->
+  <header class="sticky top-0 z-40 navy-bg/95 backdrop-blur border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3">
+        <img
+          src="images/logo-icon.png"
+          onerror="this.src='images/logo-icon.jpg'; this.classList.add('logo-blend'); this.onerror=null;"
+          alt="Wassers Globe Emblem"
+          class="h-11 w-11 object-contain"
+        />
+        <img
+          src="images/logo-wordmark.png"
+          onerror="this.src='images/logo-wordmark.jpg'; this.classList.add('logo-blend'); this.onerror=null;"
+          alt="WASSERS & CO."
+          class="h-9 sm:h-11 w-auto object-contain"
+        />
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-white">
+        <a href="index.html" class="hover:text-[#C5A059] transition">Home</a>
+        <a href="index.html#featured" class="hover:text-[#C5A059] transition">Products</a>
+        <a href="services.html" class="text-[#C5A059] border-b-2 border-[#C5A059] pb-1">Our Services</a>
+        <a href="index.html#accessories" class="hover:text-[#C5A059] transition">Accessories</a>
+        <a href="#contact" class="hover:text-[#C5A059] transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <a href="https://app.wassersand.co" class="px-5 py-2.5 rounded-full gold-bg text-[#0A192F] text-xs font-bold tracking-wider uppercase hover:opacity-95 transition shadow">
+          Order Online
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="navy-bg text-white py-16 lg:py-24 border-b border-[#C5A059]/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-4xl space-y-6">
+      <span class="inline-block px-4 py-1.5 rounded-full border gold-border gold-text text-xs font-bold tracking-widest uppercase">
+        End-to-End Hydration Infrastructure • Surat, Gujarat
+      </span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+        Precision Water Services.<br />
+        <span class="gold-text">Delivered Without Compromise.</span>
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+        From FSSAI & BIS certified quality testing and scheduled doorstep deliveries to corporate subscriptions, dispenser maintenance, and private-label branding.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 pt-2">
+        <a href="https://app.wassersand.co" class="px-8 py-4 rounded-full gold-bg text-[#0A192F] font-bold text-sm uppercase tracking-wider hover:opacity-95 transition shadow-lg">
+          Manage Orders & Subscriptions
+        </a>
+        <a href="https://wa.me/918469277377?text=Hello%20Wassers%20%26%20Co.%2C%20I%20would%20like%20to%20enquire%20about%20your%20hydration%20services." target="_blank" class="px-8 py-4 rounded-full border border-white/30 text-white font-bold text-sm uppercase tracking-wider hover:border-[#C5A059] hover:text-[#C5A059] transition">
+          Speak With Our Service Desk
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CATEGORY FILTER BAR -->
+  <section class="sticky top-20 z-30 bg-slate-50/95 backdrop-blur border-b border-slate-200 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-center gap-2" id="category-filters">
+        <button onclick="filterServices('ALL')" id="filter-ALL" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider navy-bg text-white transition cursor-pointer">
+          All Services (22)
+        </button>
+        <button onclick="filterServices('Quality')" id="filter-Quality" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0A192F] border border-slate-200 hover:border-[#C5A059] transition cursor-pointer">
+          Quality Assurance
+        </button>
+        <button onclick="filterServices('Delivery')" id="filter-Delivery" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0A192F] border border-slate-200 hover:border-[#C5A059] transition cursor-pointer">
+          Delivery Services
+        </button>
+        <button onclick="filterServices('Technical')" id="filter-Technical" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0A192F] border border-slate-200 hover:border-[#C5A059] transition cursor-pointer">
+          Technical & Dispensers
+        </button>
+        <button onclick="filterServices('Sustainability')" id="filter-Sustainability" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0A192F] border border-slate-200 hover:border-[#C5A059] transition cursor-pointer">
+          Sustainability
+        </button>
+        <button onclick="filterServices('Subscriptions')" id="filter-Subscriptions" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0A192F] border border-slate-200 hover:border-[#C5A059] transition cursor-pointer">
+          Subscription Plans
+        </button>
+        <button onclick="filterServices('Specialized')" id="filter-Specialized" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0A192F] border border-slate-200 hover:border-[#C5A059] transition cursor-pointer">
+          Schools & Gyms
+        </button>
+        <button onclick="filterServices('Corporate')" id="filter-Corporate" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0A192F] border border-slate-200 hover:border-[#C5A059] transition cursor-pointer">
+          Events & Corporate
+        </button>
+        <button onclick="filterServices('Custom')" id="filter-Custom" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0A192F] border border-slate-200 hover:border-[#C5A059] transition cursor-pointer">
+          Custom Solutions
+        </button>
+        <button onclick="filterServices('Support')" id="filter-Support" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0A192F] border border-slate-200 hover:border-[#C5A059] transition cursor-pointer">
+          24/7 Support
+        </button>
+        <button onclick="filterServices('Branding')" id="filter-Branding" class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#0A192F] border border-slate-200 hover:border-[#C5A059] transition cursor-pointer">
+          Custom Branding
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES CATALOG GRID -->
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Populated dynamically with all 22 services -->
+    </div>
+  </section>
+
+  <!-- THE WASSERS & CO. PROMISE BAND (Shared Brand Standards) -->
+  <section class="navy-bg text-white py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="gold-text text-xs font-bold uppercase tracking-[0.25em]">Our Core Commitment</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">Clean Water is a Promise of Health & Trust.</h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Our mission is to deliver premium-quality packaged drinking water that meets the highest standards of purity, safety, and taste across every service we provide.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-2">
+          <span class="gold-text font-extrabold text-sm uppercase tracking-wider">✅ Uncompromised Quality</span>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Multi-stage purification including Micro-Filtration, UV treatment, Ozonation, Triple Oxygenised, and Triple Filtration—100% compliant with FSSAI & BIS standards.
+          </p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-2">
+          <span class="gold-text font-extrabold text-sm uppercase tracking-wider">✅ Premium Packaging</span>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            BPA-free, food-grade PET bottles and returnable capsules that are eco-friendly, recyclable, and hygienically sealed in fully automated facilities.
+          </p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-2">
+          <span class="gold-text font-extrabold text-sm uppercase tracking-wider">✅ Service Excellence</span>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            From corporates and hotels to retail and events, we provide timely delivery, bulk supply, and customer-focused service you can rely on, ALWAYS.
+          </p>
+        </div>
+
+        <div class="bg-white/5 border border-[#C5A059]/40 rounded-2xl p-6 space-y-2">
+          <span class="gold-text font-extrabold text-sm uppercase tracking-wider">📌 Why Choose Us?</span>
+          <ul class="text-xs text-slate-300 space-y-1">
+            <li>• Fully compliant with FSSAI & BIS</li>
+            <li>• BPA-free hygienic eco-packaging</li>
+            <li>• Consistent, reliable supply chain</li>
+            <li>• Dedicated support 365 × 24 × 7</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MULTI-COLUMN FOOTER -->
+  <footer id="contact" class="bg-[#050d1a] text-slate-300 pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+      <div class="space-y-4">
+        <div class="flex items-center space-x-3">
+          <img
+            src="images/logo-icon.png"
+            onerror="this.src='images/logo-icon.jpg'; this.classList.add('logo-blend'); this.onerror=null;"
+            alt="Wassers Emblem"
+            class="h-10 w-10 object-contain"
+          />
+          <img
+            src="images/logo-wordmark.png"
+            onerror="this.src='images/logo-wordmark.jpg'; this.classList.add('logo-blend'); this.onerror=null;"
+            alt="WASSERS & CO."
+            class="h-8 w-auto object-contain"
+          />
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">Trusted for Quality, Service & Chosen for Purity. Serving Ring Road, Textile Markets, Vesu, Piplod, Adajan & Greater Surat.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigation</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="index.html" class="hover:text-[#C5A059]">Home</a></li>
+          <li><a href="index.html#featured" class="hover:text-[#C5A059]">Water Collections</a></li>
+          <li><a href="index.html#accessories" class="hover:text-[#C5A059]">Capsule Cleaning Brush</a></li>
+          <li><a href="services.html" class="hover:text-[#C5A059]">Our Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Terms & Policies</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="https://app.wassersand.co" class="hover:text-[#C5A059]">Online Order Portal</a></li>
+          <li><a href="https://app.wassersand.co/privacy.html" class="hover:text-[#C5A059]">Privacy Policy</a></li>
+          <li><a href="https://app.wassersand.co/terms.html" class="hover:text-[#C5A059]">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact Us</h4>
+        <ul class="space-y-2 text-xs">
+          <li>Phone: +91 846-WASSERS (9277377)</li>
+          <li>Email: wassersandco@gmail.com</li>
+          <li>Social: @wassersandco</li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-center text-xs text-slate-500 mt-8">© 2026 WASSERS & CO. All Rights Reserved. FSSAI & BIS Compliant.</p>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/918469277377" target="_blank" class="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white px-5 py-3 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl hover:scale-105 transition flex items-center space-x-2">
+    <span>WhatsApp Desk</span>
+  </a>
+
+  <!-- SERVICE DETAIL MODAL -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden bg-[#0A192F]/85 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-screen px-4 py-8 flex items-center justify-center">
+      <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-[#C5A059]/40 overflow-hidden">
+        <div class="navy-bg text-white px-6 sm:px-8 py-5 flex items-center justify-between border-b border-white/10">
+          <div>
+            <span id="modal-srv-cat" class="text-[11px] font-bold uppercase tracking-[0.25em] gold-text">Service Category</span>
+            <h3 id="modal-srv-title" class="text-xl sm:text-2xl font-extrabold mt-0.5">Service Title</h3>
+          </div>
+          <button onclick="closeServiceModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C5A059] hover:text-[#0A192F] text-white font-bold text-lg flex items-center justify-center transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+        <div id="modal-srv-body" class="p-6 sm:p-8 space-y-6">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const servicesData = [
+      {
+        id: 1,
+        filter: "Quality",
+        category: "Water Quality Assurance",
+        title: "Quality Testing & Lab Certificates",
+        description: "To ensure the highest standards of water quality, regular testing is performed, and certificates are provided to clients who require them. This is especially important for corporate clients and health-conscious consumers who want assurance that the water meets health and safety standards. Laboratories test for purity, mineral content, and potential contaminants to guarantee safe drinking water."
+      },
+      {
+        id: 2,
+        filter: "Quality",
+        category: "Water Quality Assurance",
+        title: "Mineral Composition Reports",
+        description: "Clients can request detailed reports outlining the mineral composition of the water they are consuming. These reports help them understand the levels of beneficial minerals such as calcium, magnesium, and potassium in the water, which is particularly valuable to health-focused individuals or institutions that cater to wellness and fitness."
+      },
+      {
+        id: 3,
+        filter: "Delivery",
+        category: "Water Delivery Services",
+        title: "Scheduled Deliveries",
+        description: "Customers can schedule deliveries at a time that suits them best, whether it's daily, weekly, or monthly. This ensures that they never run out of drinking water. Scheduled deliveries are particularly useful for offices, retail stores, and households with regular water consumption needs, providing consistency and convenience."
+      },
+      {
+        id: 4,
+        filter: "Delivery",
+        category: "Water Delivery Services",
+        title: "Free Home Delivery",
+        description: "Clients enjoy the convenience of having their water bottles delivered straight to their homes or offices. Free delivery is offered within designated areas when they meet a minimum order requirement, ensuring a hassle-free experience. This service eliminates the need for clients to carry heavy water bottles, making it ideal for families, small businesses, and individual customers."
+      },
+      {
+        id: 5,
+        filter: "Delivery",
+        category: "Water Delivery Services",
+        title: "Express Delivery",
+        description: "For customers who need water urgently, express delivery guarantees same-day or next-day delivery. This premium service ensures that emergency water needs are met, especially during events, busy office periods, or household emergencies."
+      },
+      {
+        id: 6,
+        filter: "Delivery",
+        category: "Water Delivery Services",
+        title: "Bulk Delivery",
+        description: "Businesses, institutions, and event organizers can take advantage of bulk delivery services for large orders. Special vehicles and logistics are used to handle the bulk shipment of water bottles, ensuring that even the largest orders are delivered on time and intact. Clients benefit from lower prices per unit when ordering in bulk, making it cost-effective for large events or organizations."
+      },
+      {
+        id: 7,
+        filter: "Technical",
+        category: "Technical Support & Maintenance",
+        title: "Water Dispenser Services",
+        description: "Rent or purchase high-quality water dispensers for offices, gyms, or homes. Enjoy regular maintenance, cleaning, and refills for optimal function. This hassle-free service includes on-call technicians for repairs, ensuring worry-free machine upkeep."
+      },
+      {
+        id: 8,
+        filter: "Technical",
+        category: "Technical Support & Maintenance",
+        title: "Installation of Water Systems",
+        description: "Businesses, hotels, and institutions that require continuous water supply can benefit from professional installation of water filtration and dispensing systems. These systems are installed with minimal disruption, and maintenance packages are available to ensure the system runs smoothly over time. Clients can choose between filtered water, mineral water, or distilled water options."
+      },
+      {
+        id: 9,
+        filter: "Sustainability",
+        category: "Sustainability & Eco-Friendly Options",
+        title: "Returnable Containers",
+        description: "Large water containers like 5L or 20L bottles are provided with a returnable option, where clients return empty bottles in exchange for refills. This service reduces plastic waste and promotes a circular economy by encouraging the reuse of water containers. Customers receive a credit or discounted rates for returning their containers."
+      },
+      {
+        id: 10,
+        filter: "Sustainability",
+        category: "Sustainability & Eco-Friendly Options",
+        title: "Recyclable Packaging",
+        description: "Eco-conscious clients are provided with recyclable and biodegradable water bottles. This service supports sustainability efforts by reducing plastic waste and minimizing the environmental impact. Clients who value environmental responsibility, such as green businesses and socially responsible event organizers, find this option appealing."
+      },
+      {
+        id: 11,
+        filter: "Subscriptions",
+        category: "Subscription Plans",
+        title: "Regular Subscription",
+        description: "Customers can subscribe to a water delivery plan that fits their consumption habits. Whether they need daily, weekly, or monthly deliveries, this service ensures a constant supply of water without the hassle of placing repeated orders. Subscription plans come with benefits such as discounted pricing, priority delivery, and flexible options to pause or change the frequency as needed."
+      },
+      {
+        id: 12,
+        filter: "Subscriptions",
+        category: "Subscription Plans",
+        title: "Discounted Bulk Subscriptions",
+        description: "Businesses and organizations can sign up for bulk subscription plans, allowing them to lock in discounted rates for long-term supply agreements. This service is tailored to institutions like schools, hotels, gyms, and offices that require a consistent and large volume of drinking water. Subscription customers are often offered additional perks such as dedicated account managers and extended payment terms."
+      },
+      {
+        id: 13,
+        filter: "Specialized",
+        category: "Specialized Hydration Plans",
+        title: "Schools & Educational Institutions",
+        description: "Schools and colleges can receive customized hydration solutions that ensure students and staff have access to clean drinking water throughout the day. These plans include regular delivery of small water bottles for students or the installation of water dispensers in common areas, with flexible payment and delivery options to fit the institution's schedule."
+      },
+      {
+        id: 14,
+        filter: "Specialized",
+        category: "Specialized Hydration Plans",
+        title: "Hydration Plans for Gyms & Health Centers",
+        description: "Gyms, fitness centres, and health clubs require a steady supply of water for their members. This service provides specialized hydration plans that ensure small, portable bottles are delivered in bulk at competitive prices. These hydration plans also include water dispensers for gym members who need water after workouts, promoting wellness and fitness."
+      },
+      {
+        id: 15,
+        filter: "Corporate",
+        category: "Event & Corporate Supply Services",
+        title: "Event Water Supply",
+        description: "Organizing an event requires attention to detail, and having enough water for guests is a critical element. This service provides event organizers with a supply of various water bottle sizes, from 200 ML for easy handouts to 1L bottles for catering to larger gatherings. Timely delivery and strategic distribution points ensure that event attendees are well hydrated throughout the event."
+      },
+      {
+        id: 16,
+        filter: "Corporate",
+        category: "Event & Corporate Supply Services",
+        title: "Corporate Accounts",
+        description: "Corporate clients can set up accounts to streamline their water ordering process. They receive special rates, scheduled deliveries, and personalized customer service to meet their business needs. Whether it's for daily office hydration or conference supplies, corporate clients benefit from hassle-free services and tailored solutions that cater to their specific consumption patterns."
+      },
+      {
+        id: 17,
+        filter: "Custom",
+        category: "Customized Water Solutions",
+        title: "Product Variety Based on Need",
+        description: "Clients can choose from a variety of water types, including mineral water, spring water, and distilled water, depending on their preferences or health requirements. Whether it’s for specific health benefits or taste preferences, businesses and households have the flexibility to select the type of water that best suits their lifestyle or operations."
+      },
+      {
+        id: 18,
+        filter: "Custom",
+        category: "Customized Water Solutions",
+        title: "Custom Water Solutions for Businesses",
+        description: "Every business has unique water needs. This service provides customized solutions to fit the client’s specific requirements, whether it’s delivery frequency, quantity, or type of water. Businesses such as restaurants, factories, and large-scale operations receive tailored plans to ensure they never face a shortage, even during peak periods."
+      },
+      {
+        id: 19,
+        filter: "Support",
+        category: "Customer Support & Order Management",
+        title: "Online Ordering & Tracking",
+        description: "Through a user-friendly website or mobile app, clients can easily place orders, manage subscriptions, and track the status of their deliveries in real-time. This service provides customers with full visibility over their water orders, making the process transparent and efficient."
+      },
+      {
+        id: 20,
+        filter: "Support",
+        category: "Customer Support & Order Management",
+        title: "365 / 24 / 7 Customer Support",
+        description: "Clients can reach out to a dedicated support team anytime, day or night, to assist with placing orders, tracking deliveries, or resolving issues. This ensures a seamless customer experience, where inquiries are handled promptly and efficiently, even outside of business hours. Having around-the-clock support is particularly important for corporate clients and event organizers working under tight deadlines."
+      },
+      {
+        id: 21,
+        filter: "Branding",
+        category: "Custom Branding Services",
+        title: "Private Labeling",
+        description: "For companies looking to market themselves or provide a personalized touch at events, private labelling is an excellent option. The water bottles are branded with custom logos, colours, and designs to match the client’s corporate identity or the theme of their event. This service is popular among hotels, event planners, and corporate clients who want to add a premium touch to their offering."
+      },
+      {
+        id: 22,
+        filter: "Branding",
+        category: "Custom Branding Services",
+        title: "Personalized Packaging",
+        description: "Whether it's for weddings, corporate events, or trade shows, personalized packaging allows clients to showcase their brand in a unique way. Custom designs are printed directly on water bottles, making them stand out at special occasions. Clients can choose from a variety of bottle sizes and packaging types to suit their needs."
+      }
+    ];
+
+    function filterServices(filterKey) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('navy-bg', 'text-white');
+        btn.classList.add('bg-white', 'text-[#0A192F]', 'border', 'border-slate-200');
+      });
+      const activeBtn = document.getElementById('filter-' + filterKey);
+      if (activeBtn) {
+        activeBtn.classList.add('navy-bg', 'text-white');
+        activeBtn.classList.remove('bg-white', 'text-[#0A192F]', 'border', 'border-slate-200');
+      }
+
+      const list = filterKey === 'ALL' ? servicesData : servicesData.filter(s => s.filter === filterKey);
+      document.getElementById('services-grid').innerHTML = list.map(s => `
+        <div class="group rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between hover:border-[#C5A059] hover:shadow-xl transition-all duration-300">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#C5A059]/15 text-[#0A192F]">
+              ${s.category}
+            </span>
+            <h3 class="font-bold text-xl text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">
+              ${s.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+              ${s.description}
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-emerald-700">FSSAI & BIS Certified</span>
+            <button onclick="openServiceModal(${s.id})" class="text-xs font-extrabold uppercase tracking-wider text-[#0A192F] group-hover:text-[#C5A059] transition cursor-pointer">
+              Full Details & Request →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openServiceModal(id) {
+      const s = servicesData.find(item => item.id === id);
+      if (!s) return;
+
+      document.getElementById('modal-srv-cat').textContent = s.category;
+      document.getElementById('modal-srv-title').textContent = s.title;
+
+      const waMsg = encodeURIComponent(`Hello Wassers & Co., I would like to enquire about your service: ${s.title} (${s.category}).`);
+
+      document.getElementById('modal-srv-body').innerHTML = `
+        <p class="text-sm text-slate-700 leading-relaxed">${s.description}</p>
+
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3 text-xs text-slate-700">
+          <p class="font-extrabold text-[#0A192F] uppercase tracking-wider">The WASSERS & CO. Standard</p>
+          <p><strong>✅ Uncompromised Water Quality:</strong> Multi-stage purification including Micro-Filtration, UV treatment, Ozonation, Triple Oxygenised, and Triple Filtration—100% safe and strictly compliant with FSSAI & BIS standards.</p>
+          <p><strong>✅ Premium Packaging:</strong> BPA-free, food-grade PET bottles and returnable containers that are eco-friendly, recyclable, and hygienically sealed in fully automated facilities.</p>
+          <p><strong>✅ Service Excellence:</strong> Timely delivery, bulk supply, and dedicated 365 × 24 × 7 customer support you can rely on, ALWAYS.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3 pt-2">
+          <a href="https://app.wassersand.co" class="py-3.5 px-5 rounded-full navy-bg text-white text-center text-xs font-bold uppercase tracking-wider hover:bg-[#132a4e] transition">
+            Open Order Portal
+          </a>
+          <a href="https://wa.me/918469277377?text=${waMsg}" target="_blank" class="py-3.5 px-5 rounded-full bg-[#25D366] text-white text-center text-xs font-bold uppercase tracking-wider hover:opacity-95 transition">
+            Request Service via WhatsApp
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+          <span>📞 846 - WASSERS (9277377)</span>
+          <span>📩 wassersandco@gmail.com</span>
+          <span>🌍 Trusted for Quality, Service & Chosen for Purity.</span>
+        </div>
+      `;
+
+      document.getElementById('service-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeServiceModal() {
+      document.getElementById('service-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Load all 22 services on page open
+    filterServices('ALL');
+  </script>
+</body>
+</html>
