@@ -192,7 +192,7 @@
             <span class="text-xs font-bold text-[#C5A059]">20 Litres</span>
           </div>
           <div onclick="openCatalogModal('20L')" class="cursor-pointer relative aspect-[4/3] w-full rounded-2xl bg-slate-50 overflow-hidden border border-slate-100 flex items-center justify-center">
-            <img src="images/sku-20l-1.png" onerror="this.src='images/sku-20l-1.jpg'; this.onerror=null;" alt="20L Water Capsules" class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110" />
+            <img src="images/aquamax-1.png" onerror="this.src='images/aquamax-1.jpg'; this.onerror=null;" alt="20L Water Capsules" class="w-full h-full object-contain p-4 transform transition-transform duration-500 ease-out group-hover:scale-110" />
           </div>
           <h3 class="font-bold text-xl text-[#0A192F] mt-4 group-hover:text-[#C5A059] transition-colors">20L Water Capsules</h3>
           <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">AquaMax, CrystalClear, MegaQuench, OriginalMagic, PureFlow & PureHydrate.</p>
@@ -626,7 +626,6 @@
       }
     }
 
-    // Angle bases per size (20L supports 5 numbered angles: sku-20l-1 through sku-20l-5)
     const waterCatalog = {
       "20L": {
         title: "20 Litres Water Capsules (₹100 / Jar)",
@@ -638,6 +637,7 @@
           {
             sku: "AM20L",
             name: "AquaMax 20L",
+            baseName: "aquamax",
             tagline: "Maximum Volume, Pure Hydration",
             description: "AquaMax 20L is a premium-grade water storage solution designed for everyday convenience and long-lasting durability. Crafted with high-quality BPA-free material, it ensures safe and hygienic water storage while maintaining a lightweight and user-friendly design. Perfect for households, offices, and outdoor use.",
             dimensions: "Proportioned size for easy storage & handling. Wide-mouth opening for effortless filling, pouring, and cleaning.",
@@ -652,6 +652,7 @@
           {
             sku: "CC20L",
             name: "CrystalClear 20L",
+            baseName: "crystalclear",
             tagline: "Pure Hydration, Maximum Clarity",
             description: "CrystalClear 20L is a premium-quality water capsule designed to deliver unmatched purity and clarity. Built with high-grade BPA-free material, it ensures safe, hygienic, and crystal-clear water storage. Its durable yet lightweight design makes it ideal for home, office, and outdoor use, providing you with refreshing hydration every time.",
             dimensions: "Balanced & ergonomic design with wide-mouth opening for easy filling, pouring, and cleaning.",
@@ -666,6 +667,7 @@
           {
             sku: "MQ20L",
             name: "MegaQuench 20L",
+            baseName: "megaquench",
             tagline: "Ultimate Hydration, Unmatched Purity",
             description: "MegaQuench 20L is a high capacity water storage capsule designed for those who value purity, convenience, and durability. Built with premium BPA-free materials, it guarantees safe and hygienic water storage while offering an ergonomic, lightweight structure for effortless use. Whether at home, in the office, or outdoors, MegaQuench 20L delivers hydration you can rely on.",
             dimensions: "Optimized 20L size for balance & portability. Wide-mouth design ensures easy filling, pouring, and cleaning.",
@@ -681,6 +683,7 @@
           {
             sku: "OM20L",
             name: "OriginalMagic 20L",
+            baseName: "originalmagic",
             tagline: "The Essence of Pure Hydration",
             description: "OriginalMagic 20L brings together purity, strength, and convenience in one premium water storage capsule. Crafted with high-quality BPA-free materials, it ensures safe, hygienic, and long-lasting storage while maintaining a lightweight and ergonomic design. Perfectly suited for homes, offices, or outdoor activities, OriginalMagic 20L makes every sip truly refreshing.",
             dimensions: "Proportioned 20L size with wide-mouth design for easy filling, pouring, and cleaning.",
@@ -696,6 +699,7 @@
           {
             sku: "PF20L",
             name: "PureFlow 20L",
+            baseName: "pureflow",
             tagline: "Nature's Best Hydration",
             description: "PureFlow 20L is crafted to deliver the natural essence of safe and refreshing hydration in every drop. Made with premium BPA-free materials, this water capsule ensures purity, strength, and convenience for daily use. With its ergonomic lightweight design and refrigerator-safe build, PureFlow 20L is the perfect choice for homes, offices, and outdoor needs.",
             dimensions: "Balanced 20L size with wide-mouth opening for effortless filling, pouring, and cleaning.",
@@ -711,6 +715,7 @@
           {
             sku: "PH20L",
             name: "PureHydrate 20L",
+            baseName: "purehydrate",
             tagline: "Ultimate Hydration, Unmatched Purity",
             description: "PureHydrate 20L is engineered to deliver uncompromised purity and lasting freshness with every use. Designed with BPA-free, premium-grade materials, it ensures safe, hygienic, and reliable water storage. With its ergonomic, lightweight structure and wide-mouth design, PureHydrate 20L is the perfect choice for homes, offices, and outdoor lifestyles.",
             dimensions: "Smart 20L size with wide-mouth opening for effortless filling, pouring, and cleaning.",
@@ -1057,12 +1062,15 @@
         activeVTab.classList.remove('bg-white', 'text-[#0A192F]', 'border', 'border-slate-200');
       }
 
-      const firstPng = `images/${category.baseName}-1.png`;
-      const firstJpg = `images/${category.baseName}-1.jpg`;
+      // Check if the variant has its own unique baseName (like 'aquamax'), otherwise fallback to the category baseName (like 'sku-10l')
+      const imagePrefix = item.baseName || category.baseName;
+      
+      const firstPng = `images/${imagePrefix}-1.png`;
+      const firstJpg = `images/${imagePrefix}-1.jpg`;
 
       const angleButtonsHtml = category.angles.map((aNum, aIdx) => {
-        const pngP = `images/${category.baseName}-${aNum}.png`;
-        const jpgP = `images/${category.baseName}-${aNum}.jpg`;
+        const pngP = `images/${imagePrefix}-${aNum}.png`;
+        const jpgP = `images/${imagePrefix}-${aNum}.jpg`;
         const activeStyle = aIdx === 0 ? 'navy-bg text-white' : 'bg-slate-200 text-[#0A192F]';
         return `<button type="button" onclick="swapAngle('${pngP}', '${jpgP}', this)" class="angle-btn px-2.5 py-1 rounded-lg text-[11px] font-bold ${activeStyle} cursor-pointer">Angle ${aNum}</button>`;
       }).join('');
