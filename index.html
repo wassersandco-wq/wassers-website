@@ -1150,5 +1150,290 @@
       `;
     }
   </script>
+  <!-- WASSERS & CO. FULL-BLEED PRODUCT CAROUSEL UPGRADE -->
+<style>
+  /* Hide the Angle 1, Angle 2... tab row */
+  .wc-hidden-angle-tabs {
+    display: none !important;
+  }
+
+  /* Make the image container full-bleed edge-to-edge */
+  .wc-carousel-box {
+    position: relative !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 360px !important;
+    background-color: #0A192F !important;
+  }
+
+  .wc-carousel-box > div:not(.wc-dots) {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Stretch image to fill the entire block */
+  .wc-carousel-img {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 360px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition: opacity 0.25s ease-in-out !important;
+  }
+
+  .wc-carousel-img.wc-fading {
+    opacity: 0.2 !important;
+  }
+
+  /* Left & Right Carousel Arrows */
+  .wc-nav {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 10 !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(197, 160, 89, 0.55) !important;
+    background: rgba(10, 25, 47, 0.65) !important;
+    color: #FFFFFF !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    backdrop-filter: blur(4px) !important;
+    transition: background 0.2s ease, transform 0.2s ease !important;
+    padding: 0 !important;
+  }
+
+  .wc-nav:hover {
+    background: #C5A059 !important;
+    color: #0A192F !important;
+  }
+
+  .wc-prev { left: 12px !important; }
+  .wc-next { right: 12px !important; }
+
+  /* Bottom Dot Indicators */
+  .wc-dots {
+    position: absolute !important;
+    bottom: 14px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 10 !important;
+    display: flex !important;
+    gap: 8px !important;
+    padding: 6px 10px !important;
+    border-radius: 999px !important;
+    background: rgba(10, 25, 47, 0.55) !important;
+    backdrop-filter: blur(4px) !important;
+  }
+
+  .wc-dot {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    padding: 0 !important;
+    background: rgba(255, 255, 255, 0.45) !important;
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .wc-dot.wc-active {
+    width: 22px !important;
+    border-radius: 999px !important;
+    background: #C5A059 !important;
+  }
+</style>
+
+<script>
+(function () {
+  const SLIDE_INTERVAL_MS = 3500; // Change to 2500 for faster or 5000 for slower sliding
+  const carouselRegistry = new WeakMap();
+
+  function setupCarousels() {
+    // Find all "Angle 1", "Angle 2", etc. buttons on the page
+    const allButtons = Array.from(document.querySelectorAll('button'));
+    const tabGroups = new Map();
+
+    allButtons.forEach((btn) => {
+      if (/^angle\s*\d+$/i.test(btn.textContent.trim())) {
+        const parent = btn.parentElement;
+        if (!parent) return;
+        if (!tabGroups.has(parent)) tabGroups.set(parent, []);
+        tabGroups.get(parent).push(btn);
+      }
+    });
+
+    tabGroups.forEach((angleBtns, tabsContainer) => {
+      // 1. Hide the Angle 1, Angle 2... bar
+      tabsContainer.classList.add('wc-hidden-angle-tabs');
+
+      // 2. Locate the image box directly above the tabs
+      let imgBox = tabsContainer.previousElementSibling;
+      let img = imgBox ? imgBox.querySelector('img') : null;
+
+      if (!img && tabsContainer.parentElement) {
+        img = tabsContainer.parentElement.querySelector('img');
+        if (img) imgBox = img.parentElement;
+      }
+
+      if (!imgBox || !img) return;
+
+      // 3. Apply full-bleed classes
+      imgBox.classList.add('wc-carousel-box');
+      img.classList.add('wc-carousel-img');
+
+      // 4. Skip if already initialized with the same number of angles
+      const existing = carouselRegistry.get(imgBox);
+      if (existing && existing.count === angleBtns.length) {
+        existing.angleBtns = angleBtns;
+        return;
+      }
+
+      // Clean up any previous controls/timers if product switched
+      if (existing && existing.timer) clearInterval(existing.timer);
+      imgBox.querySelectorAll('.wc-nav, .wc-dots').forEach((el) => el.remove());
+
+      // If only 1 angle exists, keep it full-bleed without arrows/dots
+      if (angleBtns.length <= 1) {
+        carouselRegistry.set(imgBox, { count: angleBtns.length, angleBtns, timer: null });
+        return;
+      }
+
+      const state = {
+        index: 0,
+        count: angleBtns.length,
+        angleBtns: angleBtns,
+        timer: null,
+        paused: false
+      };
+
+      // Create Prev / Next buttons
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'wc-nav wc-prev';
+      prevBtn.setAttribute('aria-label', 'Previous image');
+      prevBtn.innerHTML = '&#8249;';
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'wc-nav wc-next';
+      nextBtn.setAttribute('aria-label', 'Next image');
+      nextBtn.innerHTML = '&#8250;';
+
+      // Create Dots
+      const dotsWrap = document.createElement('div');
+      dotsWrap.className = 'wc-dots';
+      const dots = state.angleBtns.map((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'wc-dot' + (i === 0 ? ' wc-active' : '');
+        dot.setAttribute('aria-label', 'View angle ' + (i + 1));
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(i);
+          resetTimer();
+        });
+        dotsWrap.appendChild(dot);
+        return dot;
+      });
+
+      function goToSlide(newIndex) {
+        const total = state.angleBtns.length;
+        if (!total) return;
+        state.index = (newIndex + total) % total;
+
+        img.classList.add('wc-fading');
+        setTimeout(() => {
+          state.angleBtns[state.index].click();
+          setTimeout(() => img.classList.remove('wc-fading'), 120);
+        }, 120);
+
+        dots.forEach((d, idx) => d.classList.toggle('wc-active', idx === state.index));
+      }
+
+      function resetTimer() {
+        if (state.timer) clearInterval(state.timer);
+        state.timer = setInterval(() => {
+          if (!state.paused && document.body.contains(imgBox)) {
+            goToSlide(state.index + 1);
+          }
+        }, SLIDE_INTERVAL_MS);
+      }
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToSlide(state.index - 1);
+        resetTimer();
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToSlide(state.index + 1);
+        resetTimer();
+      });
+
+      // Pause auto-slide when hovering
+      imgBox.addEventListener('mouseenter', () => { state.paused = true; });
+      imgBox.addEventListener('mouseleave', () => { state.paused = false; });
+
+      // Mobile swipe support
+      let touchStartX = 0;
+      imgBox.addEventListener('touchstart', (e) => {
+        state.paused = true;
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      imgBox.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) {
+          goToSlide(diff > 0 ? state.index + 1 : state.index - 1);
+          resetTimer();
+        }
+        state.paused = false;
+      }, { passive: true });
+
+      imgBox.appendChild(prevBtn);
+      imgBox.appendChild(nextBtn);
+      imgBox.appendChild(dotsWrap);
+
+      carouselRegistry.set(imgBox, state);
+      resetTimer();
+    });
+  }
+
+  // Run on page load and whenever size/variant tabs are clicked
+  window.addEventListener('DOMContentLoaded', setupCarousels);
+  window.addEventListener('load', setupCarousels);
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.wc-nav, .wc-dots')) {
+      setTimeout(setupCarousels, 150);
+    }
+  });
+
+  // Watch for dynamic modal/category updates
+  let debounceTimer;
+  const observer = new MutationObserver(() => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(setupCarousels, 150);
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
